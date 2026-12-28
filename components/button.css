@@ -1,0 +1,143 @@
+/*
+ * Button. Markup, variants and accessibility: docs/components/button.md
+ *
+ * Selectors stay at one class where possible, by putting attributes in :where(),
+ * so that a project can adjust a button without fighting the system.
+ * Properties that start with --_ are private.
+ */
+.thud-button {
+  --_text: var(--thud-foreground);
+  --_fill: transparent;
+  --_fill-hover: color-mix(in oklab, var(--_text) 12%, transparent);
+  --_outline: var(--thud-bordercolor-control);
+  --_underline: none;
+
+  position: relative;
+  display: inline-flex;
+  gap: var(--thud-space-2xs);
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--thud-space-2xs) var(--thud-space-xs);
+  font: inherit;
+  font-size: var(--thud-fontsize-md);
+  line-height: var(--thud-lineheight-md);
+  color: var(--_text);
+  text-align: center;
+  text-decoration: var(--_underline);
+  cursor: pointer;
+  background: var(--_fill);
+  border: var(--thud-border-thin) solid var(--_outline);
+  border-radius: var(--thud-radius-sm);
+}
+
+/* Tone */
+
+.thud-button:where([data-tone="danger"]) {
+  --_text: var(--thud-danger);
+  --_outline: var(--thud-danger);
+}
+
+/* Variant. Outlined is the default. */
+
+/* The outline is transparent, not absent, so that every variant is the same size
+   and still has an edge in Windows high contrast mode. */
+.thud-button:where([data-variant="primary"]) {
+  --_solid: var(--thud-accent-1);
+  --_text: var(--thud-background);
+  --_fill: var(--_solid);
+  --_fill-hover: color-mix(in oklab, var(--_solid) 70%, var(--thud-foreground));
+  --_outline: transparent;
+}
+
+.thud-button:where([data-variant="primary"][data-tone="danger"]) {
+  --_solid: var(--thud-danger);
+}
+
+.thud-button:where([data-variant="ghost"]) {
+  --_outline: transparent;
+}
+
+.thud-button:where([data-variant="link"]) {
+  --_text: var(--thud-link-normal);
+  --_fill-hover: transparent;
+  --_underline: underline;
+
+  padding: 0;
+  border: 0;
+}
+
+.thud-button:where([data-variant="link"]:hover) {
+  --_text: var(--thud-link-hover);
+}
+
+.thud-button:where([data-variant="link"][data-tone="danger"]) {
+  --_text: var(--thud-danger);
+}
+
+/* Size */
+
+.thud-button:where([data-size="small"]) {
+  padding: var(--thud-space-3xs) var(--thud-space-xs);
+  font-size: var(--thud-fontsize-sm);
+}
+
+.thud-button:where([data-size="small"][data-variant="link"]) {
+  padding: 0;
+}
+
+/* State */
+
+/* Projects style a:link and a:hover, which would otherwise win on an <a>. */
+.thud-button:is(:link, :visited, :hover, :active) {
+  color: var(--_text);
+  text-decoration: var(--_underline);
+}
+
+.thud-button:hover {
+  background: var(--_fill-hover);
+}
+
+.thud-button:focus-visible {
+  outline: var(--thud-border-normal) solid var(--thud-accent-1);
+  outline-offset: 2px;
+}
+
+.thud-button:is(:disabled, [aria-disabled="true"]) {
+  --_fill-hover: var(--_fill);
+
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* A busy button keeps its label at full strength and adds a moving bar. */
+.thud-button[data-state="busy"] {
+  cursor: progress;
+  opacity: 1;
+}
+
+/* The bar is a border because high contrast mode removes backgrounds. */
+.thud-button[data-state="busy"]::after {
+  position: absolute;
+  inset-block-end: 2px;
+  inset-inline: var(--thud-space-2xs);
+  content: "";
+  border-block-end: var(--thud-border-normal) solid currentcolor;
+  border-radius: var(--thud-radius-full);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .thud-button[data-state="busy"]::after {
+    animation: thud-button-busy 1s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes thud-button-busy {
+  from {
+    clip-path: inset(0 70% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 70%);
+  }
+}

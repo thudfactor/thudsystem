@@ -3,7 +3,7 @@
 A design system for projects built with Astro, Svelte and React. The projects
 share design tokens, CSS and an HTML contract, not a component framework.
 
-Status: tokens only, not yet released. See [the plan](docs/plan.md) and
+Status: tokens and a first component, not yet released. See [the plan](docs/plan.md) and
 [the decisions behind it](docs/adr/).
 
 ## Using the tokens
@@ -38,6 +38,20 @@ Leave off the `--thud-` prefix, which is only for the system's own tokens:
 }
 ```
 
+## Using a component
+
+Import its CSS after the tokens, and write the markup from its documentation:
+
+```css
+@import "thudsystem/tokens.css";
+@import "thudsystem/button.css";
+```
+
+- [Button](docs/components/button.md)
+
+If your project uses cascade layers, import the component into one that comes after
+your element styles: `@import "thudsystem/button.css" layer(components);`
+
 ## Working on the system
 
 ```sh
@@ -45,11 +59,17 @@ npm install
 npm test
 ```
 
-`npm test` builds `dist/tokens.css` from the files in `tokens/`, then checks that:
+`npm test` builds `dist/tokens.css` from the files in `tokens/`, checks that the CSS follows
+[the browser-support policy](docs/adr/0004-baseline-widely-available.md), then tests that:
 
 - the type and spacing scales still follow their formulas
 - the color pairs in `tokens/color-pairs.json` have enough contrast
 - no token has been removed since the last release without a version change and a
   changelog entry
+- the examples in each component's documentation have enough contrast, a visible
+  focus ring and a large enough target, in a real browser
+
+The browser tests need Chromium. Install it once with
+`npx playwright install chromium`.
 
 Commit `dist/` along with any change to `tokens/`.
