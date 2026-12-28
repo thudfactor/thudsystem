@@ -8,6 +8,8 @@
   --thud-border-normal: 3px;
   --thud-border-thick: 6px;
   --thud-border-thin: 1px;
+  --thud-bordercolor-control: light-dark(var(--thud-smoky-studio-600), var(--thud-smoky-studio-400));
+  --thud-bordercolor-divider: light-dark(var(--thud-smoky-studio-300), var(--thud-smoky-studio-700));
   --thud-cerulean-50: oklch(0.97 0.02 223.94);
   --thud-cerulean-100: oklch(0.93 0.04 223.94);
   --thud-cerulean-200: oklch(0.87 0.074 223.94);

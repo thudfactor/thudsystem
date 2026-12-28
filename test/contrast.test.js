@@ -8,7 +8,7 @@ const screens = [
   { name: "P3", tokens: readTokens(), clip: false },
   { name: "sRGB", tokens: readNarrowTokens(), clip: true },
 ];
-const { minimum, groups } = JSON.parse(readFileSync(new URL("../tokens/color-pairs.json", import.meta.url), "utf8"));
+const { minimum: standard, groups } = JSON.parse(readFileSync(new URL("../tokens/color-pairs.json", import.meta.url), "utf8"));
 
 test("the contrast calculation matches known values", () => {
   assert.equal(contrast("oklch(1 0 0)", "oklch(0 0 0)").toFixed(1), "21.0");
@@ -18,12 +18,12 @@ test("the contrast calculation matches known values", () => {
 
 for (const { name, tokens, clip } of screens) {
   for (const mode of ["light", "dark"]) {
-    test(`documented color pairs meet ${minimum}:1 in ${mode} mode on ${name} screens`, () => {
-      const failures = groups.flatMap(({ text, on }) =>
-        text.flatMap((foreground) =>
+    test(`documented color pairs meet their minimum contrast in ${mode} mode on ${name} screens`, () => {
+      const failures = groups.flatMap(({ color, on, minimum = standard }) =>
+        color.flatMap((foreground) =>
           on.flatMap((background) => {
             const ratio = contrast(resolve(tokens, foreground, mode), resolve(tokens, background, mode), { clip });
-            return ratio < minimum ? [`${foreground} on ${background}: ${ratio.toFixed(2)}`] : [];
+            return ratio < minimum ? [`${foreground} on ${background}: ${ratio.toFixed(2)}, needs ${minimum}`] : [];
           }),
         ),
       );
