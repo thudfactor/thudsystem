@@ -3,6 +3,9 @@
   "foreground": {
     "$value": "{sciences.50}"
   },
+  "foreground-muted": {
+    "$value": "{smoky-studio.300}"
+  },
   "background": {
     "$value": "{sciences.950}"
   },

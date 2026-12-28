@@ -14,6 +14,8 @@ are taken from the live Thudfactor site.
   its corners by hand.
 - There are two border colors: `--thud-bordercolor-control` for the outline of a
   field, and `--thud-bordercolor-divider` for quieter lines.
+- There is a quieter text color for hints, dates and captions,
+  `--thud-foreground-muted`.
 - Every name has the `--thud-` prefix.
 - There are new ramps that no semantic token uses yet: `dress`, a green, and the
   bright ramps `engineering-bright`, `command-bright`, `sciences-bright`,
