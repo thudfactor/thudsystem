@@ -16,9 +16,10 @@ are taken from the live Thudfactor site.
   field, and `--thud-bordercolor-divider` for quieter lines.
 - There is a quieter text color for hints, dates and captions,
   `--thud-foreground-muted`.
+- There is a color for errors and destructive actions, `--thud-danger`.
 - Every name has the `--thud-` prefix.
-- There are new ramps that no semantic token uses yet: `dress`, a green, and the
-  bright ramps `engineering-bright`, `command-bright`, `sciences-bright`,
-  `dress-bright`, `cerulean` and `jade`.
+- There are new ramps: `dress`, a green, and the bright ramps
+  `engineering-bright`, `command-bright`, `sciences-bright`, `dress-bright`,
+  `cerulean` and `jade`.
 - Ten steps in the bright ramps have a tuned fallback for screens that can't show
   the full color.

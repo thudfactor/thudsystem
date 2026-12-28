@@ -77,5 +77,8 @@
   },
   "bordercolor-divider": {
     "$value": "{smoky-studio.300}"
+  },
+  "danger": {
+    "$value": "{engineering-bright.700}"
   }
 }
