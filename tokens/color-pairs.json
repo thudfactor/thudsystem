@@ -1,18 +1,23 @@
 {
-  "description": "Text and background colors meant to be used together, and the WCAG contrast ratio each pair must meet in both light and dark mode. 4.5 is level AA for normal text.",
+  "description": "Colors meant to be used on each background, and the WCAG contrast ratio each pair must meet in both light and dark mode. 4.5 is level AA for normal text, and applies unless a group sets its own minimum. 3 is level AA for the outline of a control.",
   "minimum": 4.5,
   "groups": [
     {
-      "text": ["foreground", "heading-primary", "heading-secondary", "accent-1", "accent-2", "accent-3", "accent-4", "link-normal", "link-hover"],
+      "color": ["foreground", "heading-primary", "heading-secondary", "accent-1", "accent-2", "accent-3", "accent-4", "link-normal", "link-hover"],
       "on": ["background", "ground", "surface-1", "surface-2", "surface-3", "surface-4"]
     },
-    { "text": ["surface-1-contrast"], "on": ["surface-1"] },
-    { "text": ["surface-1-e2-contrast"], "on": ["surface-1-e2"] },
-    { "text": ["surface-2-contrast"], "on": ["surface-2"] },
-    { "text": ["surface-2-e2-contrast"], "on": ["surface-2-e2"] },
-    { "text": ["surface-3-contrast"], "on": ["surface-3"] },
-    { "text": ["surface-3-e2-contrast"], "on": ["surface-3-e2"] },
-    { "text": ["surface-4-contrast"], "on": ["surface-4"] },
-    { "text": ["surface-4-e2-contrast"], "on": ["surface-4-e2"] }
+    { "color": ["surface-1-contrast"], "on": ["surface-1"] },
+    { "color": ["surface-1-e2-contrast"], "on": ["surface-1-e2"] },
+    { "color": ["surface-2-contrast"], "on": ["surface-2"] },
+    { "color": ["surface-2-e2-contrast"], "on": ["surface-2-e2"] },
+    { "color": ["surface-3-contrast"], "on": ["surface-3"] },
+    { "color": ["surface-3-e2-contrast"], "on": ["surface-3-e2"] },
+    { "color": ["surface-4-contrast"], "on": ["surface-4"] },
+    { "color": ["surface-4-e2-contrast"], "on": ["surface-4-e2"] },
+    {
+      "minimum": 3,
+      "color": ["bordercolor-control"],
+      "on": ["background", "ground", "surface-1", "surface-2", "surface-3", "surface-4"]
+    }
   ]
 }

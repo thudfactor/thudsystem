@@ -12,6 +12,8 @@ are taken from the live Thudfactor site.
 
 - There is a corner radius scale: `sm`, `md`, `lg` and `full`. The live site sets
   its corners by hand.
+- There are two border colors: `--thud-bordercolor-control` for the outline of a
+  field, and `--thud-bordercolor-divider` for quieter lines.
 - Every name has the `--thud-` prefix.
 - There are new ramps that no semantic token uses yet: `dress`, a green, and the
   bright ramps `engineering-bright`, `command-bright`, `sciences-bright`,

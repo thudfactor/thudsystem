@@ -68,5 +68,11 @@
   },
   "surface-4-e2-contrast": {
     "$value": "{command.950}"
+  },
+  "bordercolor-control": {
+    "$value": "{smoky-studio.600}"
+  },
+  "bordercolor-divider": {
+    "$value": "{smoky-studio.300}"
   }
 }
