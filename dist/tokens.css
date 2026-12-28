@@ -88,13 +88,13 @@
   --thud-font-display: var(--thud-font-heading);
   --thud-font-heading: var(--thud-font-text);
   --thud-font-text: "Seravek", "Gill Sans Nova", "Ubuntu", "Calibri", "DejaVu Sans", "source-sans-pro", sans-serif;
-  --thud-fontsize-2xl: 2.4414rem;
-  --thud-fontsize-3xl: 3.0518rem;
-  --thud-fontsize-4xl: 3.8147rem;
+  --thud-fontsize-2xl: 2.44140625rem;
+  --thud-fontsize-3xl: 3.0517578125rem;
+  --thud-fontsize-4xl: 3.814697265625rem;
   --thud-fontsize-lg: 1.5625rem;
   --thud-fontsize-md: 1.25rem;
   --thud-fontsize-sm: 1rem;
-  --thud-fontsize-xl: 1.9531rem;
+  --thud-fontsize-xl: 1.953125rem;
   --thud-fontsize-xs: 0.8rem;
   --thud-foreground: light-dark(var(--thud-sciences-950), var(--thud-sciences-50));
   --thud-ground: light-dark(var(--thud-command-50), var(--thud-command-950));

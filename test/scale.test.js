@@ -14,7 +14,7 @@ const rem = (name) => parseFloat(tokens.get(name));
 test("each type size is the ratio times the one before it", () => {
   const steps = ["xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"];
   steps.forEach((step, i) => {
-    assert.equal(rem(`fontsize-${step}`), Number((BASE * RATIO ** (i - 2)).toFixed(4)), step);
+    assert.equal(rem(`fontsize-${step}`), BASE * RATIO ** (i - 2), step);
   });
 });
 

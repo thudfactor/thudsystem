@@ -27,25 +27,25 @@
     },
     "xl": {
       "$value": {
-        "value": 1.9531,
+        "value": 1.953125,
         "unit": "rem"
       }
     },
     "2xl": {
       "$value": {
-        "value": 2.4414,
+        "value": 2.44140625,
         "unit": "rem"
       }
     },
     "3xl": {
       "$value": {
-        "value": 3.0518,
+        "value": 3.0517578125,
         "unit": "rem"
       }
     },
     "4xl": {
       "$value": {
-        "value": 3.8147,
+        "value": 3.814697265625,
         "unit": "rem"
       }
     }
