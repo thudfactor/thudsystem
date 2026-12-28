@@ -10,9 +10,6 @@ Thudfactor site.
 
 ### Different from the live site
 
-- In light mode, `--thud-accent-1` to `--thud-accent-4` are one ramp step darker,
-  from 600 to 700. The links that use them are darker too. At 600, they fell
-  below the WCAG AA contrast ratio for normal text on every surface color.
 - Every name has the `--thud-` prefix.
 - There are new ramps that no semantic token uses yet: `dress`, a green, and the
   bright ramps `engineering-bright`, `command-bright`, `sciences-bright`,

@@ -1,9 +1,9 @@
 /* Generated from tokens/ by npm run build. Do not edit. */
 :root {
-  --thud-accent-1: light-dark(var(--thud-sciences-700), var(--thud-sciences-300));
-  --thud-accent-2: light-dark(var(--thud-engineering-700), var(--thud-engineering-300));
-  --thud-accent-3: light-dark(var(--thud-italian-grape-700), var(--thud-italian-grape-300));
-  --thud-accent-4: light-dark(var(--thud-command-700), var(--thud-command-300));
+  --thud-accent-1: light-dark(var(--thud-sciences-800), var(--thud-sciences-200));
+  --thud-accent-2: light-dark(var(--thud-engineering-800), var(--thud-engineering-200));
+  --thud-accent-3: light-dark(var(--thud-italian-grape-800), var(--thud-italian-grape-200));
+  --thud-accent-4: light-dark(var(--thud-command-800), var(--thud-command-200));
   --thud-background: light-dark(var(--thud-sciences-50), var(--thud-sciences-950));
   --thud-border-normal: 3px;
   --thud-border-thick: 6px;
@@ -189,12 +189,20 @@
   --thud-space-xs: 1rem;
   --thud-surface-1: light-dark(var(--thud-sciences-100), var(--thud-sciences-900));
   --thud-surface-1-contrast: light-dark(var(--thud-sciences-950), var(--thud-sciences-50));
+  --thud-surface-1-e2: light-dark(var(--thud-sciences-300), var(--thud-sciences-700));
+  --thud-surface-1-e2-contrast: light-dark(var(--thud-sciences-950), var(--thud-sciences-50));
   --thud-surface-2: light-dark(var(--thud-engineering-100), var(--thud-engineering-900));
   --thud-surface-2-contrast: light-dark(var(--thud-engineering-950), var(--thud-engineering-50));
+  --thud-surface-2-e2: light-dark(var(--thud-engineering-300), var(--thud-engineering-700));
+  --thud-surface-2-e2-contrast: light-dark(var(--thud-engineering-950), var(--thud-engineering-50));
   --thud-surface-3: light-dark(var(--thud-italian-grape-100), var(--thud-italian-grape-900));
   --thud-surface-3-contrast: light-dark(var(--thud-italian-grape-950), var(--thud-italian-grape-50));
+  --thud-surface-3-e2: light-dark(var(--thud-italian-grape-300), var(--thud-italian-grape-700));
+  --thud-surface-3-e2-contrast: light-dark(var(--thud-italian-grape-950), var(--thud-italian-grape-50));
   --thud-surface-4: light-dark(var(--thud-command-100), var(--thud-command-900));
   --thud-surface-4-contrast: light-dark(var(--thud-command-950), var(--thud-command-50));
+  --thud-surface-4-e2: light-dark(var(--thud-command-300), var(--thud-command-700));
+  --thud-surface-4-e2-contrast: light-dark(var(--thud-command-950), var(--thud-command-50));
 }
 
 @media not all and (color-gamut: p3) {

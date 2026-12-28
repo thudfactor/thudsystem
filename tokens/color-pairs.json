@@ -7,8 +7,12 @@
       "on": ["background", "ground", "surface-1", "surface-2", "surface-3", "surface-4"]
     },
     { "text": ["surface-1-contrast"], "on": ["surface-1"] },
+    { "text": ["surface-1-e2-contrast"], "on": ["surface-1-e2"] },
     { "text": ["surface-2-contrast"], "on": ["surface-2"] },
+    { "text": ["surface-2-e2-contrast"], "on": ["surface-2-e2"] },
     { "text": ["surface-3-contrast"], "on": ["surface-3"] },
-    { "text": ["surface-4-contrast"], "on": ["surface-4"] }
+    { "text": ["surface-3-e2-contrast"], "on": ["surface-3-e2"] },
+    { "text": ["surface-4-contrast"], "on": ["surface-4"] },
+    { "text": ["surface-4-e2-contrast"], "on": ["surface-4-e2"] }
   ]
 }

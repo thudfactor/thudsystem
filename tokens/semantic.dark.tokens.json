@@ -10,21 +10,27 @@
     "$value": "{command.950}"
   },
   "accent-1": {
-    "$value": "{sciences.300}"
+    "$value": "{sciences.200}"
   },
   "accent-2": {
-    "$value": "{engineering.300}"
+    "$value": "{engineering.200}"
   },
   "accent-3": {
-    "$value": "{italian-grape.300}"
+    "$value": "{italian-grape.200}"
   },
   "accent-4": {
-    "$value": "{command.300}"
+    "$value": "{command.200}"
   },
   "surface-1": {
     "$value": "{sciences.900}"
   },
   "surface-1-contrast": {
+    "$value": "{sciences.50}"
+  },
+  "surface-1-e2": {
+    "$value": "{sciences.700}"
+  },
+  "surface-1-e2-contrast": {
     "$value": "{sciences.50}"
   },
   "surface-2": {
@@ -33,16 +39,34 @@
   "surface-2-contrast": {
     "$value": "{engineering.50}"
   },
+  "surface-2-e2": {
+    "$value": "{engineering.700}"
+  },
+  "surface-2-e2-contrast": {
+    "$value": "{engineering.50}"
+  },
   "surface-3": {
     "$value": "{italian-grape.900}"
   },
   "surface-3-contrast": {
     "$value": "{italian-grape.50}"
   },
+  "surface-3-e2": {
+    "$value": "{italian-grape.700}"
+  },
+  "surface-3-e2-contrast": {
+    "$value": "{italian-grape.50}"
+  },
   "surface-4": {
     "$value": "{command.900}"
   },
   "surface-4-contrast": {
+    "$value": "{command.50}"
+  },
+  "surface-4-e2": {
+    "$value": "{command.700}"
+  },
+  "surface-4-e2-contrast": {
     "$value": "{command.50}"
   }
 }
