@@ -144,6 +144,10 @@
   --thud-oceans-embrace-800: oklch(0.38 0.048 202.41);
   --thud-oceans-embrace-900: oklch(0.3 0.038 202.41);
   --thud-oceans-embrace-950: oklch(0.23 0.028 202.41);
+  --thud-radius-full: 999px;
+  --thud-radius-lg: 2rem;
+  --thud-radius-md: 1rem;
+  --thud-radius-sm: 0.5rem;
   --thud-sciences-bright-50: oklch(0.97 0.015 261.92);
   --thud-sciences-bright-100: oklch(0.93 0.036 261.92);
   --thud-sciences-bright-200: oklch(0.87 0.069 261.92);
