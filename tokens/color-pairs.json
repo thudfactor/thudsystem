@@ -1,0 +1,14 @@
+{
+  "description": "Text and background colors meant to be used together, and the WCAG contrast ratio each pair must meet in both light and dark mode. 4.5 is level AA for normal text.",
+  "minimum": 4.5,
+  "groups": [
+    {
+      "text": ["foreground", "heading-primary", "heading-secondary", "accent-1", "accent-2", "accent-3", "accent-4", "link-normal", "link-hover"],
+      "on": ["background", "ground", "surface-1", "surface-2", "surface-3", "surface-4"]
+    },
+    { "text": ["surface-1-contrast"], "on": ["surface-1"] },
+    { "text": ["surface-2-contrast"], "on": ["surface-2"] },
+    { "text": ["surface-3-contrast"], "on": ["surface-3"] },
+    { "text": ["surface-4-contrast"], "on": ["surface-4"] }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "version": "2025.10",
+  "sets": {
+    "base": {
+      "sources": [
+        {
+          "$ref": "./ramps.tokens.json"
+        },
+        {
+          "$ref": "./size.tokens.json"
+        }
+      ]
+    },
+    "aliases": {
+      "sources": [
+        {
+          "$ref": "./semantic.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "theme": {
+      "contexts": {
+        "light": [
+          {
+            "$ref": "./semantic.light.tokens.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "./semantic.dark.tokens.json"
+          }
+        ]
+      },
+      "default": "light"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/base"
+    },
+    {
+      "$ref": "#/modifiers/theme"
+    },
+    {
+      "$ref": "#/sets/aliases"
+    }
+  ]
+}

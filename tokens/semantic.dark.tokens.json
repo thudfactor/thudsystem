@@ -1,0 +1,48 @@
+{
+  "$type": "color",
+  "foreground": {
+    "$value": "{sciences.50}"
+  },
+  "background": {
+    "$value": "{sciences.950}"
+  },
+  "ground": {
+    "$value": "{command.950}"
+  },
+  "accent-1": {
+    "$value": "{sciences.300}"
+  },
+  "accent-2": {
+    "$value": "{engineering.300}"
+  },
+  "accent-3": {
+    "$value": "{italian-grape.300}"
+  },
+  "accent-4": {
+    "$value": "{command.300}"
+  },
+  "surface-1": {
+    "$value": "{sciences.900}"
+  },
+  "surface-1-contrast": {
+    "$value": "{sciences.50}"
+  },
+  "surface-2": {
+    "$value": "{engineering.900}"
+  },
+  "surface-2-contrast": {
+    "$value": "{engineering.50}"
+  },
+  "surface-3": {
+    "$value": "{italian-grape.900}"
+  },
+  "surface-3-contrast": {
+    "$value": "{italian-grape.50}"
+  },
+  "surface-4": {
+    "$value": "{command.900}"
+  },
+  "surface-4-contrast": {
+    "$value": "{command.50}"
+  }
+}

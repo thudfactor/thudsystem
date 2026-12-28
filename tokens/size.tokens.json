@@ -1,0 +1,181 @@
+{
+  "fontsize": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 0.8,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 1.5625,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 1.9531,
+        "unit": "rem"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "value": 2.4414,
+        "unit": "rem"
+      }
+    },
+    "3xl": {
+      "$value": {
+        "value": 3.0518,
+        "unit": "rem"
+      }
+    },
+    "4xl": {
+      "$value": {
+        "value": 3.8147,
+        "unit": "rem"
+      }
+    }
+  },
+  "lineheight": {
+    "$type": "number",
+    "2xs": {
+      "$value": 1.1
+    },
+    "xs": {
+      "$value": 1.2
+    },
+    "sm": {
+      "$value": 1.4
+    },
+    "md": {
+      "$value": 1.6
+    },
+    "lg": {
+      "$value": 1.7
+    },
+    "xl": {
+      "$value": 1.8
+    },
+    "2xl": {
+      "$value": 2
+    }
+  },
+  "space": {
+    "0": {
+      "$value": {
+        "value": 0,
+        "unit": "rem"
+      }
+    },
+    "$type": "dimension",
+    "3xs": {
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    },
+    "2xs": {
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      }
+    },
+    "xs": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 4,
+        "unit": "rem"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "value": 6,
+        "unit": "rem"
+      }
+    },
+    "3xl": {
+      "$value": {
+        "value": 8,
+        "unit": "rem"
+      }
+    }
+  },
+  "border": {
+    "$type": "dimension",
+    "thin": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    },
+    "normal": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      }
+    },
+    "thick": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "text": {
+      "$value": [
+        "Seravek",
+        "Gill Sans Nova",
+        "Ubuntu",
+        "Calibri",
+        "DejaVu Sans",
+        "source-sans-pro",
+        "sans-serif"
+      ]
+    },
+    "heading": {
+      "$value": "{font.text}"
+    },
+    "display": {
+      "$value": "{font.heading}"
+    }
+  }
+}

@@ -21,17 +21,11 @@ In priority order:
   machine can check.
 - The docs site uses Storybook.
 
-## Proposed, not yet decided
-
-- Add a custom element only when the platform can't supply the behavior and at
-  least two frameworks need it.
-- Use one HTML Storybook, with tests that compare each framework's output with
-  the reference markup.
-- The test for whether something is a one-off or belongs in the system.
+The rules themselves are in [the ADRs](adr/).
 
 ## Steps
 
-1. Write the rules: ADRs, the one-off vs. system test, a use-case template for
+1. **Done.** Write the rules: ADRs, the one-off vs. system test, a use-case template for
    component docs, and an audit of the five projects.
 2. Release tokens as v0.1 from the live site. Adopt them in `ten-tunes` and
    `fretr`.

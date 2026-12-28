@@ -1,0 +1,21 @@
+{
+  "$type": "color",
+  "link-normal": {
+    "$value": "{accent-1}"
+  },
+  "link-hover": {
+    "$value": "{accent-3}"
+  },
+  "link-decoration": {
+    "$value": "{accent-2}"
+  },
+  "link-hover-decoration": {
+    "$value": "{link-hover}"
+  },
+  "heading-primary": {
+    "$value": "{foreground}"
+  },
+  "heading-secondary": {
+    "$value": "{foreground}"
+  }
+}
