@@ -49,7 +49,7 @@ looks.
 | Variant            | Choose it for                                                     |
 | ------------------ | ----------------------------------------------------------------- |
 | Outlined (default) | Most buttons.                                                     |
-| `primary`          | The main action. Use at most one in a form, dialog or section.    |
+| `primary`          | The main action. See [how many to use](#how-many-primary-buttons).  |
 | `ghost`            | Buttons in a toolbar or list, where several outlines would crowd. |
 | `link`             | A minor action next to other buttons, such as "Skip for now".     |
 
@@ -58,6 +58,15 @@ looks.
 <button type="button" class="thud-button" data-variant="ghost">Rotate</button>
 <button type="button" class="thud-button" data-variant="link">Skip for now</button>
 ```
+
+#### How many primary buttons
+
+Use at most one in a form, dialog or section, so that the main action is clear.
+
+The exception is one action with several versions. In `expanding-notan`, the main
+action after a cut is to reflect it, and the person picks an edge: left, right, top
+or bottom. No edge matters more than another, so all four are primary. "Hole only"
+and "Cancel" are different actions, so they stay outlined.
 
 ### Tone: what happens
 
