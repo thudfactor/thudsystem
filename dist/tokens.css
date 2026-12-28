@@ -19,6 +19,17 @@
   --thud-command-800: oklch(0.38 0.084 66.9);
   --thud-command-900: oklch(0.3 0.067 66.9);
   --thud-command-950: oklch(0.23 0.05 66.9);
+  --thud-dress-50: oklch(0.97 0.016 145.39);
+  --thud-dress-100: oklch(0.93 0.032 145.39);
+  --thud-dress-200: oklch(0.87 0.058 145.39);
+  --thud-dress-300: oklch(0.79 0.085 145.39);
+  --thud-dress-400: oklch(0.7 0.101 145.39);
+  --thud-dress-500: oklch(0.62 0.106 145.39);
+  --thud-dress-600: oklch(0.54 0.106 145.39);
+  --thud-dress-700: oklch(0.46 0.096 145.39);
+  --thud-dress-800: oklch(0.38 0.08 145.39);
+  --thud-dress-900: oklch(0.3 0.064 145.39);
+  --thud-dress-950: oklch(0.23 0.048 145.39);
   --thud-engineering-50: oklch(0.97 0.015 25.34);
   --thud-engineering-100: oklch(0.93 0.03 25.34);
   --thud-engineering-200: oklch(0.87 0.056 25.34);
