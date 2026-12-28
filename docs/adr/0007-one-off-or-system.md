@@ -1,6 +1,6 @@
 # 7. One-off or system
 
-- Status: Accepted
+- Status: Accepted, amended by [ADR 14](0014-conventional-variants.md)
 - Date: 2026-12-28
 
 ## Context
