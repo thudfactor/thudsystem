@@ -43,6 +43,7 @@
   --thud-command-800: oklch(0.38 0.084 66.9);
   --thud-command-900: oklch(0.3 0.067 66.9);
   --thud-command-950: oklch(0.23 0.05 66.9);
+  --thud-danger: light-dark(var(--thud-engineering-bright-700), var(--thud-engineering-bright-300));
   --thud-dress-bright-50: oklch(0.97 0.028 128.15);
   --thud-dress-bright-100: oklch(0.93 0.057 128.15);
   --thud-dress-bright-200: oklch(0.87 0.105 128.15);
@@ -99,6 +100,7 @@
   --thud-fontsize-xl: 1.953125rem;
   --thud-fontsize-xs: 0.8rem;
   --thud-foreground: light-dark(var(--thud-sciences-950), var(--thud-sciences-50));
+  --thud-foreground-muted: light-dark(var(--thud-smoky-studio-700), var(--thud-smoky-studio-300));
   --thud-ground: light-dark(var(--thud-command-50), var(--thud-command-950));
   --thud-heading-primary: var(--thud-foreground);
   --thud-heading-secondary: var(--thud-foreground);
