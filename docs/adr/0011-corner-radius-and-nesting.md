@@ -1,6 +1,6 @@
 # 11. Corner radius and nested corners
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-28
 
 ## Context
