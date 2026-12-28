@@ -5,11 +5,13 @@ This project follows the versioning rules in
 
 ## 0.1.0 (unreleased)
 
-The first release: color, type, spacing and border tokens taken from the live
-Thudfactor site.
+The first release: color, type, spacing, border and corner radius tokens. Most
+are taken from the live Thudfactor site.
 
 ### Different from the live site
 
+- There is a corner radius scale: `sm`, `md`, `lg` and `full`. The live site sets
+  its corners by hand.
 - Every name has the `--thud-` prefix.
 - There are new ramps that no semantic token uses yet: `dress`, a green, and the
   bright ramps `engineering-bright`, `command-bright`, `sciences-bright`,
