@@ -39,7 +39,7 @@ Add a hint, an error message or both. They go in this order, and the control's
   <label class="thud-label" for="slug">Slug</label>
   <p class="thud-hint" id="slug-hint">Lowercase letters, numbers and single hyphens, such as week-12.</p>
   <p class="thud-error" id="slug-error"></p>
-  <input class="thud-input" id="slug" name="slug" type="text" required aria-describedby="slug-hint slug-error">
+  <input class="thud-input" id="slug" name="slug" type="text" required aria-invalid="false" aria-describedby="slug-hint slug-error">
 </div>
 ```
 

@@ -11,6 +11,10 @@
   --_fill-hover: color-mix(in oklab, var(--_text) 12%, transparent);
   --_outline: var(--thud-bordercolor-control);
   --_underline: none;
+  --_border: var(--thud-border-thin);
+
+  /* A thicker border takes its space from the padding, so the size stays the same. */
+  --_inset: calc(var(--thud-border-thin) - var(--_border));
 
   position: relative;
   display: inline-flex;
@@ -18,7 +22,7 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  padding: var(--thud-space-2xs) var(--thud-space-xs);
+  padding: calc(var(--thud-space-2xs) + var(--_inset)) calc(var(--thud-space-xs) + var(--_inset));
   font: inherit;
   font-size: var(--thud-fontsize-md);
   line-height: var(--thud-lineheight-md);
@@ -27,7 +31,7 @@
   text-decoration: var(--_underline);
   cursor: pointer;
   background: var(--_fill);
-  border: var(--thud-border-thin) solid var(--_outline);
+  border: var(--_border) solid var(--_outline);
   border-radius: var(--thud-radius-sm);
 }
 
@@ -78,7 +82,7 @@
 /* Size */
 
 .thud-button:where([data-size="small"]) {
-  padding: var(--thud-space-3xs) var(--thud-space-xs);
+  padding: calc(var(--thud-space-3xs) + var(--_inset)) calc(var(--thud-space-xs) + var(--_inset));
   font-size: var(--thud-fontsize-sm);
 }
 
@@ -124,6 +128,22 @@
   content: "";
   border-block-end: var(--thud-border-normal) solid currentcolor;
   border-radius: var(--thud-radius-full);
+}
+
+/* High contrast mode replaces every color except the system's own, such as buttontext. */
+@media (forced-colors: active) {
+  /* A thicker outline, not a solid fill: the browser puts a plate behind the label,
+     which would hide it. */
+  .thud-button:where([data-variant="primary"]) {
+    --_border: var(--thud-border-normal);
+  }
+
+  .thud-button:is(:disabled, [aria-disabled="true"]):not([data-state="busy"]) {
+    --_text: graytext;
+    --_outline: graytext;
+
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

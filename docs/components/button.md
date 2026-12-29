@@ -127,9 +127,13 @@ Use this while the button's action is in progress.
 - An icon on its own needs an accessible name, such as `aria-label="Close"`.
 - Color is never the only sign of danger. The label names the action.
 - The busy bar holds still for people who ask for reduced motion.
+- High contrast mode replaces the system's colors. There, a primary button has a thicker
+  outline, and a disabled one takes the color for disabled text. `danger` looks like any
+  other button, so the label has to name the action.
 
 Tests check text and outline contrast, the focus ring and the minimum target size,
-in light and dark mode. **Not yet tested by hand** with a screen reader or voice
+in light and dark mode, and that the variants stay distinct in Chromium's version of high
+contrast mode. **Not yet tested by hand** with a screen reader or voice
 control.
 
 ## Behavior
