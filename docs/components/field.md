@@ -10,7 +10,7 @@ Arranges a control with its [label](label.md), [hint](hint.md) and
 ## When not to use it
 
 - **For a control in a toolbar,** where the label goes beside it. Use the parts without
-  the field.
+  the field, and [keep each pair together](select.md#with-the-label-beside-it).
 - **To lay out a whole form.** The project does that.
 
 ## Why it is in the system

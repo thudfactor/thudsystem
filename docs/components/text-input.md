@@ -14,7 +14,7 @@ It needs a [label](label.md). To lay out the two with a hint and an error, use a
 
 ## When not to use it
 
-- **For choosing from a list.** Use a select or radio buttons.
+- **For choosing from a list.** Use a [select](select.md) or radio buttons.
 - **For yes or no.** Use a checkbox.
 
 ## Why it is in the system

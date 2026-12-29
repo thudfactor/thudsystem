@@ -71,9 +71,11 @@ Import its CSS after the tokens, and write the markup from its documentation:
   - [Hint](docs/components/hint.md)
   - [Error message](docs/components/error-message.md)
   - [Text input](docs/components/text-input.md)
+  - [Select](docs/components/select.md)
 
 Each one has its own stylesheet. A form needs `label.css`, `hint.css`,
-`error-message.css`, `text-input.css` and `field.css`.
+`error-message.css` and `field.css`, plus `text-input.css` and `select.css` for the
+controls it uses.
 
 If your project uses cascade layers, import the component into one that comes after
 your element styles: `@import "thudsystem/button.css" layer(components);`

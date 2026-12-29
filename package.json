@@ -11,6 +11,7 @@
     "./hint.css": "./components/hint.css",
     "./error-message.css": "./components/error-message.css",
     "./text-input.css": "./components/text-input.css",
+    "./select.css": "./components/select.css",
     "./field.css": "./components/field.css"
   },
   "files": [

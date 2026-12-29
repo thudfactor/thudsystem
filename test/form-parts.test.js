@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 import { contrast, paint, readExamples } from "./helpers.js";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const parts = ["label", "hint", "error-message", "text-input", "field"];
+const parts = ["label", "hint", "error-message", "text-input", "select", "field"];
 const css = parts.map((name) => read(`components/${name}.css`)).join("\n");
 const examples = readExamples(...parts);
 const surfaces = ["background", "ground", "surface-1", "surface-2", "surface-3", "surface-4"];
@@ -24,7 +24,7 @@ before(async () => {
     <style>${css}</style>
     <style>
       body { margin: 0; color: var(--thud-foreground); background: var(--surface); }
-      label, legend, p, input, textarea { margin: 40px; padding: 40px; font: italic 10px serif; color: rgb(1 2 3); }
+      label, legend, p, input, select, textarea { margin: 40px; padding: 40px; font: italic 10px serif; color: rgb(1 2 3); }
       fieldset { margin: 40px; padding: 40px; border: 9px solid; }
     </style>
     ${examples}`);
@@ -96,17 +96,33 @@ test("an error says that it is one, so color isn't the only difference from a hi
 
 test("a required control without an error says so, because Safari assumes it has one", async () => {
   const unmarked = await page
-    .locator(".thud-input:required:not([aria-invalid])")
+    .locator(":is(.thud-input, .thud-select):required:not([aria-invalid])")
     .evaluateAll((inputs) => inputs.map(({ outerHTML }) => outerHTML));
   assert.deepEqual(unmarked, []);
 });
 
-test("in high contrast mode, a disabled input looks different", async () => {
+test("in high contrast mode, a disabled input or select looks different", async () => {
   const color = (id) => page.locator(`#${id}`).evaluate((element) => getComputedStyle(element).color);
   await page.emulateMedia({ forcedColors: "active" });
-  const [disabled, enabled] = [await color("answer"), await color("email")];
+  const colors = await Promise.all(["answer", "email", "position", "round"].map(color));
   await page.emulateMedia({ forcedColors: "none" });
-  assert.notEqual(disabled, enabled);
+  const [input, enabledInput, select, enabledSelect] = colors;
+  assert.notEqual(input, enabledInput);
+  assert.notEqual(select, enabledSelect);
+});
+
+test("a select always has one arrow: the system's, or the browser's in high contrast mode", async () => {
+  const arrow = () =>
+    page.locator("#round").evaluate((element) => {
+      const { appearance, backgroundImage } = getComputedStyle(element);
+      return { browser: appearance !== "none", system: backgroundImage !== "none" };
+    });
+  const normal = await arrow();
+  await page.emulateMedia({ forcedColors: "active" });
+  const highContrast = await arrow();
+  await page.emulateMedia({ forcedColors: "none" });
+  assert.deepEqual(normal, { browser: false, system: true });
+  assert.deepEqual(highContrast, { browser: true, system: false });
 });
 
 test("a hint and an error message work without a field around them", async () => {
@@ -136,7 +152,7 @@ for (const mode of ["light", "dark"]) {
         need(4.5, color, behind, name);
       }
       // WCAG exempts disabled controls, but a locked answer still has to be read.
-      for (const input of await page.locator(".thud-input").all()) {
+      for (const input of await page.locator(".thud-input, .thud-select").all()) {
         const { text, fill, border, surface: around, name } = await paint(input);
         need(4.5, text, fill, `text of ${name}`);
         need(3, border, around, `outline of ${name}`);
@@ -179,12 +195,14 @@ test("an empty error takes up no space, including its gap", async () => {
   assert.ok(filled.height > empty.height);
 });
 
-test("the error outline is thicker as well as red, and doesn't change the input's size", async () => {
+test("the error outline is thicker as well as red, and doesn't change the control's size", async () => {
   const width = (id) => page.locator(`#${id}`).evaluate((element) => parseFloat(getComputedStyle(element).borderTopWidth));
   assert.ok((await width("opens")) > (await width("slug")));
-  const [normal] = await measure('<input class="thud-input">', "input");
-  const [invalid] = await measure('<input class="thud-input" aria-invalid="true">', "input");
-  assert.deepEqual(invalid, normal);
+  for (const [tag, name] of [["input", "thud-input"], ["select", "thud-select"]]) {
+    const [normal] = await measure(`<${tag} class="${name}"></${tag}>`, tag);
+    const [invalid] = await measure(`<${tag} class="${name}" aria-invalid="true"></${tag}>`, tag);
+    assert.deepEqual(invalid, normal);
+  }
 });
 
 test("a field fits a phone-width container, even with long unbroken text", async () => {
@@ -194,17 +212,27 @@ test("a field fits a phone-width container, even with long unbroken text", async
       <${tag === "div" ? "label" : "legend"} class="thud-label">${long}</${tag === "div" ? "label" : "legend"}>
       <p class="thud-hint">${long}</p><p class="thud-error">${long}</p>
       <input class="thud-input"><textarea class="thud-input"></textarea><input class="thud-input" type="datetime-local">
+      <select class="thud-select"><option>A</option></select><select class="thud-select"><option>${long}</option></select>
     </${tag}>`;
     const [field] = await measure(html, ".thud-field");
     assert.deepEqual([field.width, field.overflows], [320, false], tag);
-    for (const { width } of await measure(html, ".thud-input")) assert.equal(width, 320, tag);
+    for (const { width } of await measure(html, ".thud-input, .thud-select")) assert.equal(width, 320, tag);
   }
 });
 
-test("every kind of one-line input is as tall as a button", async () => {
+test("outside a field, a select is as wide as its longest option, and still fits its container", async () => {
+  const select = (option) => `<div><select class="thud-select"><option>${option}</option></select></div>`;
+  const [[short], [longer], [longest]] = await Promise.all(
+    ["A", "Minor pentatonic", "x".repeat(200)].map((option) => measure(select(option), "select")),
+  );
+  assert.ok(short.width < longer.width && longer.width < 320);
+  assert.equal(longest.width, 320);
+});
+
+test("every kind of one-line input, and a select, is as tall as a button", async () => {
   const types = ["text", "email", "password", "url", "tel", "search", "number", "date", "time", "datetime-local"];
   const html = types.map((type) => `<input class="thud-input" type="${type}">`).join("");
-  const sizes = await measure(`${html}<textarea class="thud-input" rows="1"></textarea>`, ".thud-input");
+  const sizes = await measure(`${html}<textarea class="thud-input" rows="1"></textarea><select class="thud-select"></select>`, ".thud-input, .thud-select");
   const [button] = await measure('<button class="thud-button">Search</button>', "button");
   assert.deepEqual(
     sizes.map(({ height }) => height),
@@ -232,7 +260,7 @@ test("a label looks the same, and sits as far from its hint, on a <label> and a 
 });
 
 test("a project's element styles don't reach the parts", async () => {
-  const leaks = await page.locator(".thud-label, .thud-hint, .thud-error, .thud-input").evaluateAll((elements) =>
+  const leaks = await page.locator(".thud-label, .thud-hint, .thud-error, .thud-input, .thud-select").evaluateAll((elements) =>
     elements
       .filter((element) => {
         const { color, fontStyle, marginTop, paddingLeft } = getComputedStyle(element);
