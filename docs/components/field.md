@@ -57,7 +57,7 @@ Add a hint, an error message or both. They go in this order, and the control's
 <div class="thud-field">
   <label class="thud-label" for="opens">Opens at</label>
   <p class="thud-hint" id="opens-hint">Enter New York time.</p>
-  <p class="thud-error" id="opens-error">Enter a time before the round closes.</p>
+  <p class="thud-error" id="opens-error">Error: Enter a time before the round closes.</p>
   <input class="thud-input" id="opens" name="opensAt" type="datetime-local" required aria-invalid="true" aria-describedby="opens-hint opens-error">
 </div>
 ```
@@ -65,13 +65,14 @@ Add a hint, an error message or both. They go in this order, and the control's
 ### Around a group
 
 The label is a `<legend>`, and the `<fieldset>` takes `aria-describedby`. It doesn't
-take `aria-invalid`, which isn't allowed there.
+take `aria-invalid`, which isn't allowed there, so the
+["Error:" prefix](error-message.md#the-error-prefix) is what marks the message as an error.
 
 ```html
 <fieldset class="thud-field" id="format" aria-describedby="format-hint format-error">
   <legend class="thud-label">Format</legend>
   <p class="thud-hint" id="format-hint">SVG stays sharp at any size.</p>
-  <p class="thud-error" id="format-error">Choose a format.</p>
+  <p class="thud-error" id="format-error">Error: Choose a format.</p>
   <label><input type="radio" name="format" value="png"> PNG</label>
   <label><input type="radio" name="format" value="svg"> SVG</label>
 </fieldset>
