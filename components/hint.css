@@ -1,0 +1,10 @@
+/* Hint. Markup and accessibility: docs/components/hint.md */
+.thud-hint {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  font-size: var(--thud-fontsize-sm);
+  line-height: var(--thud-lineheight-sm);
+  color: var(--thud-foreground-muted);
+  overflow-wrap: anywhere;
+}

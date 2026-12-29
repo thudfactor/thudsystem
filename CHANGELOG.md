@@ -6,8 +6,9 @@ This project follows the versioning rules in
 ## 0.1.0 (unreleased)
 
 The first release: color, type, spacing, border and corner radius tokens. Most
-are taken from the live Thudfactor site. It also has the first component, a
-[button](docs/components/button.md).
+are taken from the live Thudfactor site. It also has the first components: a
+[button](docs/components/button.md), and a [field](docs/components/field.md) with its
+label, hint, error message and text input.
 
 ### Different from the live site
 

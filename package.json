@@ -6,7 +6,12 @@
   "type": "module",
   "exports": {
     "./tokens.css": "./dist/tokens.css",
-    "./button.css": "./components/button.css"
+    "./button.css": "./components/button.css",
+    "./label.css": "./components/label.css",
+    "./hint.css": "./components/hint.css",
+    "./error-message.css": "./components/error-message.css",
+    "./text-input.css": "./components/text-input.css",
+    "./field.css": "./components/field.css"
   },
   "files": [
     "components",

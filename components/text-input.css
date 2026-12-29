@@ -1,0 +1,58 @@
+/*
+ * Text input. Markup, states and accessibility: docs/components/text-input.md
+ *
+ * Properties that start with --_ are private.
+ */
+.thud-input {
+  --_border: var(--thud-border-thin);
+
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+
+  /* A thicker border takes its space from the padding, so the size stays the same. */
+  padding: calc(var(--thud-space-2xs) + var(--thud-border-thin) - var(--_border));
+  font: inherit;
+  font-size: var(--thud-fontsize-md);
+  line-height: var(--thud-lineheight-md);
+  color: var(--thud-foreground);
+  background: var(--thud-surface-1);
+  border: var(--_border) solid var(--thud-bordercolor-control);
+  border-radius: var(--thud-radius-sm);
+}
+
+/* Date and time inputs are otherwise a little taller than the rest. */
+.thud-input:where(input) {
+  block-size: calc(1lh + 2 * (var(--thud-space-2xs) + var(--thud-border-thin)));
+}
+
+.thud-input:where(textarea) {
+  /* Browsers on phones have no resize handle, so they lose nothing. */
+  /* stylelint-disable-next-line plugin/use-baseline */
+  resize: vertical;
+}
+
+.thud-input::placeholder {
+  color: var(--thud-foreground-muted);
+  opacity: 1;
+}
+
+.thud-input:focus-visible {
+  outline: var(--thud-border-normal) solid var(--thud-accent-1);
+  outline-offset: 2px;
+}
+
+.thud-input[aria-invalid="true"] {
+  --_border: var(--thud-border-normal);
+
+  border-color: var(--thud-danger);
+}
+
+.thud-input:disabled {
+  color: var(--thud-foreground-muted);
+  cursor: not-allowed;
+  background: transparent;
+  opacity: 1;
+}

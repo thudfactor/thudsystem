@@ -2,15 +2,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { chromium } from "playwright";
-import { contrast } from "./helpers.js";
+import { contrast, paint, readExamples } from "./helpers.js";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const docs = read("docs/components/button.md");
 const css = read("components/button.css");
 
-// The examples in the documentation are the fixtures, so they can't fall out of
-// step with the CSS.
-const examples = [...docs.matchAll(/^```html\n([\s\S]+?)^```/gm)].map(([, html]) => html).join("\n");
+const examples = readExamples("button");
 const surfaces = ["background", "ground", "surface-1", "surface-2", "surface-3", "surface-4"];
 
 let browser;
@@ -32,33 +29,6 @@ before(async () => {
 });
 
 after(() => browser?.close());
-
-/** Colors as they are painted, with transparent layers flattened onto the page. */
-const paint = (button) =>
-  button.evaluate((element) => {
-    const context = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
-    const flatten = (...layers) => {
-      for (const color of layers) {
-        context.fillStyle = color;
-        context.fillRect(0, 0, 1, 1);
-      }
-      const channels = [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
-      return `#${channels.map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
-    };
-    const style = getComputedStyle(element);
-    const surface = getComputedStyle(document.body).backgroundColor;
-    return {
-      surface: flatten(surface),
-      fill: flatten(surface, style.backgroundColor),
-      text: flatten(surface, style.backgroundColor, style.color),
-      border: flatten(surface, style.borderTopColor),
-      ring: flatten(surface, style.outlineColor),
-      ringStyle: style.outlineStyle,
-      ringWidth: parseFloat(style.outlineWidth),
-      name: element.outerHTML,
-      variant: element.dataset.variant ?? "outlined",
-    };
-  });
 
 for (const mode of ["light", "dark"]) {
   test(`every example is readable on every surface in ${mode} mode, at rest, hovered and focused`, async () => {

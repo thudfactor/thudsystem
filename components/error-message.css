@@ -1,0 +1,15 @@
+/* Error message. Markup and accessibility: docs/components/error-message.md */
+.thud-error {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  font-size: var(--thud-fontsize-sm);
+  line-height: var(--thud-lineheight-sm);
+  color: var(--thud-danger);
+  overflow-wrap: anywhere;
+}
+
+/* It is always in the markup, so that aria-describedby never has to change. */
+.thud-error:empty {
+  display: none;
+}

@@ -1,0 +1,17 @@
+/* Field. Markup and accessibility: docs/components/field.md */
+.thud-field {
+  --_gap: var(--thud-space-3xs);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--_gap);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* A legend isn't laid out by the grid, so it doesn't get the gap. */
+.thud-field > :where(legend) {
+  margin-block-end: var(--_gap);
+}
