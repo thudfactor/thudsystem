@@ -88,6 +88,12 @@ test("a control is marked invalid exactly when it has an error", async () => {
   }
 });
 
+test("an error says that it is one, so color isn't the only difference from a hint", async () => {
+  const errors = (await page.locator(".thud-error").allTextContents()).filter(Boolean);
+  assert.ok(errors.length > 0, "found no errors");
+  assert.deepEqual(errors.filter((text) => !text.startsWith("Error: ")), []);
+});
+
 test("a required control without an error says so, because Safari assumes it has one", async () => {
   const unmarked = await page
     .locator(".thud-input:required:not([aria-invalid])")
@@ -105,14 +111,14 @@ test("in high contrast mode, a disabled input looks different", async () => {
 
 test("a hint and an error message work without a field around them", async () => {
   assert.equal((await exposed("played")).description, "Choose the round you heard it in.");
-  assert.equal((await exposed("year")).description, "Enter a year with four digits.");
+  assert.equal((await exposed("year")).description, "Error: Enter a year with four digits.");
 });
 
 test("filling in the empty error is enough to add it to the description", async () => {
-  await page.locator("#slug-error").evaluate((element) => (element.textContent = "Remove the space."));
+  await page.locator("#slug-error").evaluate((element) => (element.textContent = "Error: Remove the space."));
   const { description } = await exposed("slug");
   await page.locator("#slug-error").evaluate((element) => (element.textContent = ""));
-  assert.match(description, /week-12\. Remove the space\.$/);
+  assert.match(description, /week-12\. Error: Remove the space\.$/);
 });
 
 for (const mode of ["light", "dark"]) {

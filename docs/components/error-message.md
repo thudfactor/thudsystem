@@ -20,13 +20,14 @@ error messages in eight forms and form parts, and it is used by the [field](fiel
 ## HTML contract
 
 ```html
-<p class="thud-error" id="year-error">Enter a year with four digits.</p>
+<p class="thud-error" id="year-error">Error: Enter a year with four digits.</p>
 <input id="year" name="year" type="text" inputmode="numeric" aria-label="Year" aria-invalid="true" aria-describedby="year-error">
 ```
 
 | Part                 | Required? | Notes                                                          |
 | -------------------- | --------- | -------------------------------------------------------------- |
 | `class="thud-error"` | Yes       | On a `<p>`. Always in the markup, and empty when nothing is wrong. |
+| Text                 | While there is an error | Starts with [`Error: `](#the-error-prefix).       |
 | `id`                 | Yes       | The control's `aria-describedby` has to list it.               |
 
 The control needs `aria-invalid="true"` while there is an error, and only then. When
@@ -40,14 +41,25 @@ element makes it take up room.
 
 None.
 
-Say what to do, not only what is wrong: "Enter a time before the round closes", not
-"Invalid time".
+### The "Error:" prefix
+
+Start every message with "Error: ", then say what to do, not only what is wrong: "Error:
+Enter a time before the round closes", not "Error: Invalid time".
+
+Without the prefix, only color separates an error from a [hint](hint.md), and both can be
+instructions. High contrast mode removes the color. A group of radio buttons has no other
+sign, because a `<fieldset>` doesn't get the red outline that a text input does.
+
+Write the prefix in the markup, together with the message, so that the element stays empty
+when nothing is wrong. The CSS doesn't add it, because text in CSS isn't part of the page's
+content: some tools that translate, copy or read out the page would miss it.
 
 ## Accessibility
 
 - **Use `aria-describedby`, not `aria-errormessage`,** which screen readers
   [don't read out reliably](https://adrianroselli.com/2023/04/exposing-field-errors.html).
-- Red is never the only sign of an error. The message says what is wrong.
+- Red is never the only sign of an error. The message starts with "Error:", which a screen
+  reader reads out too.
 - **Not yet tested by hand** with a screen reader or voice control.
 
 ## Behavior
