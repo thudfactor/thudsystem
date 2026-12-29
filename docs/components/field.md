@@ -106,3 +106,21 @@ None. The parts carry the states.
 
 None. A project with many fields should wrap this in a small component of its own that
 generates the ids.
+
+### On a page with a sticky header
+
+The browser scrolls to a field when it gets focus, but doesn't allow for a sticky or
+fixed bar, so the field can end up underneath. If the page has one, reserve its space on
+the element that scrolls, which is usually the page itself:
+
+```css
+html {
+  scroll-padding-top: 4.5rem; /* The bar's height, plus a small gap. */
+}
+```
+
+- For a bar at the bottom, use `scroll-padding-bottom`.
+- This also covers links to a place on the page, and
+  [scrolling to an error](error-message.md#behavior).
+- If a bar hides a focused control completely, the page fails
+  [WCAG 2.4.11, Focus Not Obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html).
