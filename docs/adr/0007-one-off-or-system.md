@@ -1,7 +1,6 @@
 # 7. One-off or system
 
-- Status: Accepted, amended by [ADR 14](0014-conventional-variants.md) and
-  [ADR 16](0016-conventional-atoms.md)
+- Status: Accepted. [ADR 16](0016-what-joins-the-system.md) proposes to replace it
 - Date: 2026-12-28
 
 ## Context
