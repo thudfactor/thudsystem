@@ -70,6 +70,6 @@ control?.closest(".thud-field")?.scrollIntoView({ block: "nearest" });
 - This doesn't find a [group](field.md#around-a-group), because a `<fieldset>` can't take
   `aria-invalid`. For a group, focus its first radio button or checkbox, then scroll to
   the field in the same way.
-- If the field can be taller than the screen, such as one with a long `<textarea>`, scroll
-  to its label afterwards, also with `block: "nearest"`. Otherwise the label and error
-  can stay hidden.
+- If the field can be taller than the screen, such as one with a `<textarea>` that
+  [starts tall](text-input.md#starting-height), scroll to its label afterwards, also with
+  `block: "nearest"`. Otherwise the label and error can stay hidden.

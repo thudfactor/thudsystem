@@ -30,7 +30,7 @@ Every design system for the web has one. `ten-tunes` and Thudfactor both use it.
 
 ```html
 <label class="thud-label" for="comment">Comment</label>
-<textarea class="thud-input" id="comment" name="body" rows="6" required></textarea>
+<textarea class="thud-input" id="comment" name="body" rows="4" required></textarea>
 ```
 
 | Part                  | Required?             | Notes                                               |
@@ -39,7 +39,7 @@ Every design system for the web has one. `ten-tunes` and Thudfactor both use it.
 | `id`                  | Yes                   | The label's `for` points to it.                     |
 | `aria-describedby`    | With a hint or error  | The `id` of the hint, then of the error.            |
 | `aria-invalid="true"` | While there is an error | Also makes the outline red and thicker.                     |
-| `rows`                | No                    | The starting height. The person can drag it taller. |
+| `rows`                | No                    | The starting height. [Keep it to 3 or 4](#starting-height). |
 
 ## Variants and states
 
@@ -59,6 +59,22 @@ There are no variants. An error is shown by `aria-invalid`, as above.
 
 Prefer `readonly` for something the person may want to read or copy. A disabled input
 can't be focused, and isn't sent with the form.
+
+### Starting height
+
+Start a `<textarea>` at 3 or 4 rows. Then its whole [field](field.md) is more likely to
+fit on a phone with the keyboard open, so the label and error stay in view while someone
+fixes a mistake. Longer text scrolls inside the box, and with a mouse the person can drag
+it taller.
+
+A height media query or container query doesn't help. On iPhones and in Chrome on
+Android, the keyboard shrinks only the *visual viewport*, the part of the page that can
+be seen. Media queries follow the *layout viewport*, which
+[stays the same size](https://developer.chrome.com/blog/viewport-resize-behavior), and so
+do the containers in it.
+
+If a box has to start taller, [scroll to its label](error-message.md#behavior) when there
+is an error.
 
 ## Accessibility
 
