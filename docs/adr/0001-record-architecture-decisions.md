@@ -17,9 +17,11 @@ already used in `ten-tunes`:
 - Files are numbered in sequence.
 - Each has a title, status, context, decision and consequences. Add the
   alternatives considered when there were real ones.
-- Status is `Proposed`, `Accepted`, `Deprecated` or `Superseded`.
-- The date is the day the ADR was accepted. Until then, it is the day it was
-  proposed.
+- Status is `Accepted`, `Deprecated` or `Superseded`. A new ADR is written as
+  `Accepted`. It is a proposal while its pull request is open, and merging the
+  pull request accepts it.
+- The date is the day the ADR was accepted. While its pull request is open, it
+  is the day it was proposed.
 - An accepted ADR is not rewritten. A new ADR supersedes it.
 
 A change needs an ADR if it alters the public API rules, the architecture, the

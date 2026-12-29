@@ -1,6 +1,6 @@
 # 10. Token source and build
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-28
 
 ## Context

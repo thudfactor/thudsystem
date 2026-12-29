@@ -1,6 +1,6 @@
 # 9. Token names and what is public
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-28
 
 ## Context

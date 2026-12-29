@@ -1,6 +1,6 @@
 # 15. Use attributes for variants and state
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-28
 
 ## Context
