@@ -12,7 +12,10 @@ The likely misuses, and what to use instead.
 
 ## Why it is in the system
 
-For an atom or molecule, name the projects that use it.
+For an atom, say why it is conventional, and name a project or component that uses it
+(ADR 16).
+
+For a molecule, name the projects that use it.
 
 For anything larger, also give the reason it has to be shared, and say why
 composing it from smaller parts wasn't enough (ADR 7).
