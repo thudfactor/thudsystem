@@ -24,7 +24,7 @@ Thudfactor both have hints, and it is used by the [field](field.md).
 
 ```html
 <p class="thud-hint" id="played-hint">Choose the round you heard it in.</p>
-<select id="played" name="played" aria-label="Round" aria-describedby="played-hint">
+<select class="thud-select" id="played" name="played" aria-label="Round" aria-describedby="played-hint">
   <option>Week 12</option>
 </select>
 ```

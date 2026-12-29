@@ -1,0 +1,87 @@
+/*
+ * Select. Markup, states and accessibility: docs/components/select.md
+ *
+ * Only the closed select is styled. The browser and the phone still draw the list.
+ *
+ * Properties that start with --_ are private.
+ */
+.thud-select {
+  --_border: var(--thud-border-thin);
+
+  /* The arrow is two triangles that meet, each this wide and this tall. */
+  --_arrow: 0.35em;
+
+  /* A thicker border takes its space from the padding, so the size stays the same. */
+  --_pad: calc(var(--thud-space-2xs) + var(--thud-border-thin) - var(--_border));
+  --_arrow-room: calc(var(--_pad) + 2 * var(--_arrow) + var(--thud-space-2xs));
+
+  /* Safari ignores the background color otherwise. It also removes the browser's arrow. */
+  appearance: none;
+  box-sizing: border-box;
+
+  /* As wide as its longest option, or as its field, but never wider than its container. */
+  min-inline-size: 0;
+  max-inline-size: 100%;
+
+  /* Browsers disagree about line height in a select, so the height is set. */
+  block-size: calc(1lh + 2 * (var(--thud-space-2xs) + var(--thud-border-thin)));
+  margin: 0;
+  padding: var(--_pad);
+  padding-inline-end: var(--_arrow-room);
+  font: inherit;
+  font-size: var(--thud-fontsize-md);
+  line-height: var(--thud-lineheight-md);
+  color: var(--thud-foreground);
+  text-overflow: ellipsis;
+  background-color: var(--thud-surface-1);
+  background-image:
+    linear-gradient(to top right, transparent 50%, currentcolor 50%),
+    linear-gradient(to top left, transparent 50%, currentcolor 50%);
+  background-repeat: no-repeat;
+  background-position:
+    right calc(var(--_pad) + var(--_arrow)) center,
+    right var(--_pad) center;
+  background-size: var(--_arrow) var(--_arrow);
+  border: var(--_border) solid var(--thud-bordercolor-control);
+  border-radius: var(--thud-radius-sm);
+}
+
+/* Backgrounds have no logical positions, so right-to-left text needs its own. */
+.thud-select:dir(rtl) {
+  background-position:
+    left var(--_pad) center,
+    left calc(var(--_pad) + var(--_arrow)) center;
+}
+
+.thud-select:focus-visible {
+  outline: var(--thud-border-normal) solid var(--thud-accent-1);
+  outline-offset: 2px;
+}
+
+.thud-select[aria-invalid="true"] {
+  --_border: var(--thud-border-normal);
+
+  border-color: var(--thud-danger);
+}
+
+.thud-select:disabled {
+  color: var(--thud-foreground-muted);
+  cursor: not-allowed;
+  background-color: transparent;
+  opacity: 1;
+}
+
+@media (forced-colors: active) {
+  /* High contrast mode removes the drawn arrow, so the browser's own comes back. */
+  .thud-select {
+    appearance: auto;
+    padding-inline-end: var(--_pad);
+    background-image: none;
+  }
+
+  /* It would otherwise look like any other select. */
+  .thud-select:disabled {
+    color: graytext;
+    border-color: graytext;
+  }
+}

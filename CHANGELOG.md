@@ -8,7 +8,7 @@ This project follows the versioning rules in
 The first release: color, type, spacing, border and corner radius tokens. Most
 are taken from the live Thudfactor site. It also has the first components: a
 [button](docs/components/button.md), and a [field](docs/components/field.md) with its
-label, hint, error message and text input.
+label, hint, error message, text input and [select](docs/components/select.md).
 
 ### Different from the live site
 
