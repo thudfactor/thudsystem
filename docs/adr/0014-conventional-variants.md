@@ -1,6 +1,6 @@
 # 14. Add conventional variants before they are needed
 
-- Status: Proposed
+- Status: Superseded by [ADR 16](0016-what-joins-the-system.md)
 - Date: 2026-12-28
 
 Amends [ADR 7](0007-one-off-or-system.md), which says a small component joins the

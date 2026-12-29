@@ -12,10 +12,11 @@ The likely misuses, and what to use instead.
 
 ## Why it is in the system
 
-For an atom or molecule, name the projects that use it.
+Name the projects that use it. If it was added sooner than ADR 16's default, say how
+it meets the three tests.
 
-For anything larger, also give the reason it has to be shared, and say why
-composing it from smaller parts wasn't enough (ADR 7).
+For a component that does a whole job, such as a comment form, give the reason that
+sharing its parts isn't enough.
 
 ## HTML contract
 
