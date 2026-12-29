@@ -88,6 +88,21 @@ test("a control is marked invalid exactly when it has an error", async () => {
   }
 });
 
+test("a required control without an error says so, because Safari assumes it has one", async () => {
+  const unmarked = await page
+    .locator(".thud-input:required:not([aria-invalid])")
+    .evaluateAll((inputs) => inputs.map(({ outerHTML }) => outerHTML));
+  assert.deepEqual(unmarked, []);
+});
+
+test("in high contrast mode, a disabled input looks different", async () => {
+  const color = (id) => page.locator(`#${id}`).evaluate((element) => getComputedStyle(element).color);
+  await page.emulateMedia({ forcedColors: "active" });
+  const [disabled, enabled] = [await color("answer"), await color("email")];
+  await page.emulateMedia({ forcedColors: "none" });
+  assert.notEqual(disabled, enabled);
+});
+
 test("a hint and an error message work without a field around them", async () => {
   assert.equal((await exposed("played")).description, "Choose the round you heard it in.");
   assert.equal((await exposed("year")).description, "Enter a year with four digits.");

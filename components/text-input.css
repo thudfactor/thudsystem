@@ -56,3 +56,11 @@
   background: transparent;
   opacity: 1;
 }
+
+/* High contrast mode would otherwise make it look like any other input. */
+@media (forced-colors: active) {
+  .thud-input:disabled {
+    color: graytext;
+    border-color: graytext;
+  }
+}

@@ -29,6 +29,24 @@ body {
 
 Without `color-scheme`, every color stays in its light version.
 
+### A dark region on a light page
+
+To switch one region, set `color-scheme` on it, and set `background` and `color` again,
+even though the tokens are the same ones the page uses:
+
+```css
+.dark-region {
+  color-scheme: dark;
+  color: var(--thud-foreground);
+  background: var(--thud-background);
+}
+```
+
+Without the `color` line, the text can disappear. The tokens switch inside the region,
+but `color` is inherited from the page as a finished color, which doesn't. Any other
+color that inherits, such as `accent-color`, `caret-color`, `fill` or `stroke`, needs
+the same. The system's components set their own `color`, so they switch without help.
+
 If no system token fits, define one in your project and point it at a ramp color.
 Leave off the `--thud-` prefix, which is only for the system's own tokens:
 

@@ -29,7 +29,8 @@ error messages in eight forms and form parts, and it is used by the [field](fiel
 | `class="thud-error"` | Yes       | On a `<p>`. Always in the markup, and empty when nothing is wrong. |
 | `id`                 | Yes       | The control's `aria-describedby` has to list it.               |
 
-The control needs `aria-invalid="true"` while there is an error, and only then.
+The control needs `aria-invalid="true"` while there is an error, and only then. When
+there isn't one, [a `required` control needs `aria-invalid="false"`](text-input.md#required).
 
 An empty message takes no space, so `aria-describedby` can list it all the time and
 never has to change. It has to be completely empty: a space or line break inside the

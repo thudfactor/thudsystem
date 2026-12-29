@@ -101,6 +101,44 @@ test("the busy bar holds still for people who ask for reduced motion", async () 
   assert.equal(await animation(), "none");
 });
 
+test("in high contrast mode, primary and disabled buttons still look different, and keep their size", async () => {
+  const look = (attributes) =>
+    page.evaluate((markup) => {
+      const box = document.createElement("div");
+      box.innerHTML = markup;
+      document.body.append(box);
+      const button = box.firstElementChild;
+      const { color, borderTopColor, borderTopWidth, opacity } = getComputedStyle(button);
+      const { width, height } = button.getBoundingClientRect();
+      const disabledColor = Object.assign(document.createElement("i"), { style: "color: graytext" });
+      box.append(disabledColor);
+      const result = { color, border: borderTopColor, thickness: parseFloat(borderTopWidth), opacity, size: [width, height] };
+      result.grayText = getComputedStyle(disabledColor).color;
+      box.remove();
+      return result;
+    }, `<button class="thud-button" ${attributes}>Save</button>`);
+
+  await page.mouse.move(0, 0);
+  await page.emulateMedia({ forcedColors: "active" });
+  const [plain, primary, small, smallPrimary] = await Promise.all(
+    ["", 'data-variant="primary"', 'data-size="small"', 'data-size="small" data-variant="primary"'].map(look),
+  );
+  const disabled = await Promise.all(
+    ["disabled", 'aria-disabled="true"', 'data-variant="primary" disabled', 'data-variant="link" disabled'].map(look),
+  );
+  const busy = await look('aria-disabled="true" data-state="busy"');
+  await page.emulateMedia({ forcedColors: "none" });
+
+  assert.ok(primary.thickness > plain.thickness);
+  assert.deepEqual(primary.size, plain.size);
+  assert.deepEqual(smallPrimary.size, small.size);
+  assert.notEqual(plain.color, plain.grayText);
+  assert.equal(busy.color, plain.color);
+  for (const { color, border, opacity, grayText } of disabled) {
+    assert.deepEqual([color, border, opacity], [grayText, grayText, "1"]);
+  }
+});
+
 test("the CSS and the documentation have the same attribute values", () => {
   const values = (text) => [...new Set([...text.matchAll(/data-[\w-]+="[\w-]+"/g)].map(([match]) => match))].sort();
   assert.deepEqual(values(examples), values(css));

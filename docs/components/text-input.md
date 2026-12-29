@@ -25,12 +25,12 @@ Every design system for the web has one. `ten-tunes` and Thudfactor both use it.
 
 ```html
 <label class="thud-label" for="email">Email address</label>
-<input class="thud-input" id="email" name="email" type="email" autocomplete="email" required>
+<input class="thud-input" id="email" name="email" type="email" autocomplete="email" required aria-invalid="false">
 ```
 
 ```html
 <label class="thud-label" for="comment">Comment</label>
-<textarea class="thud-input" id="comment" name="body" rows="4" required></textarea>
+<textarea class="thud-input" id="comment" name="body" rows="4" required aria-invalid="false"></textarea>
 ```
 
 | Part                  | Required?             | Notes                                               |
@@ -39,11 +39,22 @@ Every design system for the web has one. `ten-tunes` and Thudfactor both use it.
 | `id`                  | Yes                   | The label's `for` points to it.                     |
 | `aria-describedby`    | With a hint or error  | The `id` of the hint, then of the error.            |
 | `aria-invalid="true"` | While there is an error | Also makes the outline red and thicker.                     |
+| `aria-invalid="false"` | With `required`, when there is no error | See [Required](#required). |
 | `rows`                | No                    | The starting height. [Keep it to 3 or 4](#starting-height). |
 
 ## Variants and states
 
 There are no variants. An error is shown by `aria-invalid`, as above.
+
+### Required
+
+Put `aria-invalid="false"` on a `required` control until it has an error. Safari and
+Firefox otherwise tell screen readers that an empty required field is invalid as soon as
+the page loads, before anyone has typed.
+
+This doesn't fix Firefox, which ignores `"false"` on a field that its own validation
+rejects. Leave `required` on anyway. Replacing it with `aria-required="true"` fixes
+Firefox, but the browser then no longer stops an empty form from being sent.
 
 ### Read-only and disabled
 
@@ -82,6 +93,8 @@ is an error.
   and let the browser fill in the answer.
 - Tests check the contrast of the text, outline and focus ring in light and dark mode,
   in Chromium.
+- In high contrast mode, a disabled input takes the system's color for disabled text, and
+  an error still has a thicker outline.
 - **Not yet tested by hand** with a screen reader or voice control, or in Safari or
   Firefox.
 
