@@ -71,7 +71,7 @@
   border: 0;
 }
 
-.thud-button:where([data-variant="link"]:hover) {
+.thud-button:where([data-variant="link"]:hover:not(:disabled, [aria-disabled="true"])) {
   --_text: var(--thud-link-hover);
 }
 
@@ -98,7 +98,8 @@
   text-decoration: var(--_underline);
 }
 
-.thud-button:hover {
+/* A disabled or busy button doesn't respond to hover. */
+.thud-button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--_fill-hover);
 }
 
@@ -108,8 +109,6 @@
 }
 
 .thud-button:is(:disabled, [aria-disabled="true"]) {
-  --_fill-hover: var(--_fill);
-
   cursor: not-allowed;
   opacity: 0.6;
 }
