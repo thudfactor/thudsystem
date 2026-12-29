@@ -1,0 +1,71 @@
+# Text input
+
+A box to type in.
+
+## When to use it
+
+- For one line, on an `<input>` whose type is `text`, `email`, `password`, `url`,
+  `tel`, `search` or `number`, or a date or time.
+- For more than one line, on a `<textarea>`.
+- For text to copy, such as the feed address in `ten-tunes`. Add `readonly`.
+
+It needs a [label](label.md). To lay out the two with a hint and an error, use a
+[field](field.md).
+
+## When not to use it
+
+- **For choosing from a list.** Use a select or radio buttons.
+- **For yes or no.** Use a checkbox.
+
+## Why it is in the system
+
+Every design system for the web has one. `ten-tunes` and Thudfactor both use it.
+
+## HTML contract
+
+```html
+<label class="thud-label" for="email">Email address</label>
+<input class="thud-input" id="email" name="email" type="email" autocomplete="email" required>
+```
+
+```html
+<label class="thud-label" for="comment">Comment</label>
+<textarea class="thud-input" id="comment" name="body" rows="6" required></textarea>
+```
+
+| Part                  | Required?             | Notes                                               |
+| --------------------- | --------------------- | --------------------------------------------------- |
+| `class="thud-input"`  | Yes                   |                                                     |
+| `id`                  | Yes                   | The label's `for` points to it.                     |
+| `aria-describedby`    | With a hint or error  | The `id` of the hint, then of the error.            |
+| `aria-invalid="true"` | While there is an error | Also turns the outline red.                       |
+| `rows`                | No                    | The starting height. The person can drag it taller. |
+
+## Variants and states
+
+There are no variants. An error is shown by `aria-invalid`, as above.
+
+### Read-only and disabled
+
+```html
+<label class="thud-label" for="feed">RSS feed URL</label>
+<input class="thud-input" id="feed" type="url" readonly value="https://example.com/feed.xml">
+```
+
+```html
+<label class="thud-label" for="answer">Song</label>
+<input class="thud-input" id="answer" name="song" type="text" disabled value="Heart of Glass">
+```
+
+Prefer `readonly` for something the person may want to read or copy. A disabled input
+can't be focused, and isn't sent with the form.
+
+## Accessibility
+
+- Use the most specific `type` and `autocomplete`. They choose the on-screen keyboard
+  and let the browser fill in the answer.
+- **Not yet tested by hand** with a screen reader or voice control.
+
+## Behavior
+
+None.

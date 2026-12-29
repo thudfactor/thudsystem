@@ -3,10 +3,12 @@ import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { chromium } from "playwright";
 
-const docs = readFileSync(new URL("../docs/components/field.md", import.meta.url), "utf8");
-
 // As with the button, the documentation's examples are the fixtures.
-const examples = [...docs.matchAll(/^```html\n([\s\S]+?)^```/gm)].map(([, html]) => html).join("\n");
+const examples = ["label", "hint", "error-message", "text-input", "field"]
+  .map((name) => readFileSync(new URL(`../docs/components/${name}.md`, import.meta.url), "utf8"))
+  .flatMap((docs) => [...docs.matchAll(/^```html\n([\s\S]+?)^```/gm)])
+  .map(([, html]) => html)
+  .join("\n");
 
 let browser;
 let page;
@@ -34,29 +36,51 @@ async function exposed(id) {
   };
 }
 
-/** The text and attributes written in each example field. */
-const written = () =>
-  page.locator(".thud-field").evaluateAll((fields) =>
-    fields.map((field) => {
-      const text = (part) => field.querySelector(`.thud-field-${part}`)?.textContent ?? "";
-      return { id: field.querySelector(".thud-input").id, label: text("label"), hint: text("hint"), error: text("error") };
+/** Every field, and the text of the parts in it. */
+const fields = () =>
+  page.locator(".thud-field").evaluateAll((elements) =>
+    elements.map((field) => {
+      const text = (part) => field.querySelector(`.thud-${part}`)?.textContent ?? "";
+      const control = field.matches("fieldset") ? field : field.querySelector("input, select, textarea");
+      return { id: control.id, group: control === field, label: text("label"), hint: text("hint"), error: text("error") };
     }),
   );
 
+test("every id is used once, and every label, hint and error belongs to a control", async () => {
+  const problems = await page.evaluate(() => {
+    const ids = [...document.querySelectorAll("[id]")].map(({ id }) => id);
+    const repeated = ids.filter((id, index) => ids.indexOf(id) !== index);
+    const loose = [
+      ...[...document.querySelectorAll("label.thud-label")].filter((label) => !label.control),
+      ...[...document.querySelectorAll(".thud-hint, .thud-error")].filter(
+        ({ id }) => !document.querySelector(`[aria-describedby~="${id}"]`),
+      ),
+    ];
+    return [...repeated, ...loose.map(({ outerHTML }) => outerHTML)];
+  });
+  assert.deepEqual(problems, []);
+});
+
 test("every field is named by its label alone, and described by its hint and then its error", async () => {
-  const fields = await written();
-  assert.ok(fields.length > 0, "found no examples");
-  for (const { id, label, hint, error } of fields) {
+  const all = await fields();
+  assert.ok(all.length > 0, "found no examples");
+  assert.ok(all.some(({ group }) => group), "found no group");
+  for (const { id, label, hint, error } of all) {
     const { name, description } = await exposed(id);
     assert.equal(name, label);
     assert.equal(description, [hint, error].filter(Boolean).join(" "), label);
   }
 });
 
-test("a field is marked invalid exactly when it has an error", async () => {
-  for (const { id, label, error } of await written()) {
-    assert.equal((await exposed(id)).invalid, error ? "true" : "false", label);
+test("a control is marked invalid exactly when it has an error", async () => {
+  for (const { id, group, label, error } of await fields()) {
+    if (!group) assert.equal((await exposed(id)).invalid, error ? "true" : "false", label);
   }
+});
+
+test("a hint and an error message work without a field around them", async () => {
+  assert.equal((await exposed("played")).description, "Choose the round you heard it in.");
+  assert.equal((await exposed("year")).description, "Enter a year with four digits.");
 });
 
 test("filling in the empty error is enough to add it to the description", async () => {
@@ -77,4 +101,5 @@ test.todo("a field fills its container, and never overflows a phone-width one");
 test.todo("a long unbroken error or hint wraps");
 test.todo("input, date input and one-line textarea are the same height");
 test.todo("a control beside a button is the same height as the button");
+test.todo("a label looks the same on a <label> and a <legend>");
 test.todo("a project's own input, label and paragraph styles don't leak in");
