@@ -63,6 +63,36 @@ for (const mode of ["light", "dark"]) {
   });
 }
 
+test("a disabled or busy button looks the same when hovered", async () => {
+  await page.evaluate(() => {
+    const box = document.createElement("div");
+    box.id = "unavailable";
+    for (const variant of ["", 'data-variant="primary"', 'data-variant="ghost"', 'data-variant="link"']) {
+      for (const tone of ["", 'data-tone="danger"']) {
+        for (const state of ["disabled", 'aria-disabled="true"', 'aria-disabled="true" data-state="busy"']) {
+          box.innerHTML += `<button type="button" class="thud-button" ${variant} ${tone} ${state}>Save</button> `;
+        }
+      }
+    }
+    document.body.append(box);
+  });
+  const changed = [];
+  for (const mode of ["light", "dark"]) {
+    await page.evaluate((scheme) => (document.documentElement.style.colorScheme = scheme), mode);
+    for (const button of await page.locator("#unavailable .thud-button").all()) {
+      await page.mouse.move(0, 0);
+      const rest = await paint(button);
+      // Playwright waits for a button to be enabled before hovering, unless forced.
+      await button.hover({ force: true });
+      assert.ok(await button.evaluate((element) => element.matches(":hover")));
+      const hovered = await paint(button);
+      if (hovered.text !== rest.text || hovered.fill !== rest.fill) changed.push(`${rest.name} in ${mode} mode`);
+    }
+  }
+  await page.locator("#unavailable").evaluate((box) => box.remove());
+  assert.deepEqual(changed, []);
+});
+
 test("every example is at least 24 by 24 pixels, the WCAG AA target size", async () => {
   for (const button of await page.locator(".thud-button").all()) {
     const { width, height } = await button.boundingBox();
