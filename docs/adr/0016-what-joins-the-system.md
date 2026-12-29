@@ -1,9 +1,9 @@
 # 16. What joins the system, and when
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-29
 
-Replaces [ADR 7](0007-one-off-or-system.md) and
+Supersedes [ADR 7](0007-one-off-or-system.md) and
 [ADR 14](0014-conventional-variants.md).
 
 ## Context

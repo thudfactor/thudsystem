@@ -1,6 +1,6 @@
 # 7. One-off or system
 
-- Status: Accepted. [ADR 16](0016-what-joins-the-system.md) proposes to replace it
+- Status: Superseded by [ADR 16](0016-what-joins-the-system.md)
 - Date: 2026-12-28
 
 ## Context
