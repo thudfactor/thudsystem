@@ -51,6 +51,25 @@ Say what to do, not only what is wrong: "Enter a time before the round closes", 
 
 ## Behavior
 
-None. When someone submits a form with errors, the project should move focus to the
-first control that has one. Its name, hint and error are then read together, so the
-message doesn't need `role="alert"`.
+None in the system. When someone submits a form with errors, the project should move
+focus to the first control that has one. Its name, hint and error are then read
+together, so the message doesn't need `role="alert"`.
+
+Scroll to the whole [field](field.md) too. Moving focus scrolls only the control into
+view, so on a short screen, such as a phone with its keyboard open, the label and error
+above it can stay hidden:
+
+```js
+const control = form.querySelector('[aria-invalid="true"]');
+
+control?.focus({ preventScroll: true });
+control?.closest(".thud-field")?.scrollIntoView({ block: "nearest" });
+```
+
+- Run this after the errors are on the page. In Svelte, `await tick()` first.
+- This doesn't find a [group](field.md#around-a-group), because a `<fieldset>` can't take
+  `aria-invalid`. For a group, focus its first radio button or checkbox, then scroll to
+  the field in the same way.
+- If the field can be taller than the screen, such as one with a `<textarea>` that
+  [starts tall](text-input.md#starting-height), scroll to its label afterwards, also with
+  `block: "nearest"`. Otherwise the label and error can stay hidden.
