@@ -38,7 +38,7 @@ Every design system for the web has one. `ten-tunes` and Thudfactor both use it.
 | `class="thud-input"`  | Yes                   |                                                     |
 | `id`                  | Yes                   | The label's `for` points to it.                     |
 | `aria-describedby`    | With a hint or error  | The `id` of the hint, then of the error.            |
-| `aria-invalid="true"` | While there is an error | Also turns the outline red.                       |
+| `aria-invalid="true"` | While there is an error | Also makes the outline red and thicker.                     |
 | `rows`                | No                    | The starting height. The person can drag it taller. |
 
 ## Variants and states
@@ -64,7 +64,10 @@ can't be focused, and isn't sent with the form.
 
 - Use the most specific `type` and `autocomplete`. They choose the on-screen keyboard
   and let the browser fill in the answer.
-- **Not yet tested by hand** with a screen reader or voice control.
+- Tests check the contrast of the text, outline and focus ring in light and dark mode,
+  in Chromium.
+- **Not yet tested by hand** with a screen reader or voice control, or in Safari or
+  Firefox.
 
 ## Behavior
 

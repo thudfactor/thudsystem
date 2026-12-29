@@ -57,3 +57,41 @@ export function contrast(one, two, { clip = true } = {}) {
   const [dark, light] = [luminance(one, clip), luminance(two, clip)].sort((x, y) => x - y);
   return (light + 0.05) / (dark + 0.05);
 }
+
+/**
+ * The HTML examples from components' documentation. They are the test fixtures, so
+ * they can't fall out of step with the CSS.
+ */
+export const readExamples = (...components) =>
+  components
+    .map((name) => readFileSync(new URL(`../docs/components/${name}.md`, import.meta.url), "utf8"))
+    .flatMap((docs) => [...docs.matchAll(/^```html\n([\s\S]+?)^```/gm)])
+    .map(([, html]) => html)
+    .join("\n");
+
+/** Colors as they are painted, with transparent layers flattened onto the page. */
+export const paint = (locator) =>
+  locator.evaluate((element) => {
+    const context = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    const flatten = (...layers) => {
+      for (const color of layers) {
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+      }
+      const channels = [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
+      return `#${channels.map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
+    };
+    const style = getComputedStyle(element);
+    const surface = getComputedStyle(document.body).backgroundColor;
+    return {
+      surface: flatten(surface),
+      fill: flatten(surface, style.backgroundColor),
+      text: flatten(surface, style.backgroundColor, style.color),
+      border: flatten(surface, style.borderTopColor),
+      ring: flatten(surface, style.outlineColor),
+      ringStyle: style.outlineStyle,
+      ringWidth: parseFloat(style.outlineWidth),
+      name: element.outerHTML,
+      variant: element.dataset.variant ?? "outlined",
+    };
+  });

@@ -1,0 +1,11 @@
+/* Label. Markup and accessibility: docs/components/label.md */
+.thud-label {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  font-size: var(--thud-fontsize-md);
+  font-weight: 600;
+  line-height: var(--thud-lineheight-sm);
+  color: var(--thud-foreground);
+  overflow-wrap: anywhere;
+}
