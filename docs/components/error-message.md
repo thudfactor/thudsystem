@@ -86,3 +86,5 @@ control?.closest(".thud-field")?.scrollIntoView({ block: "nearest" });
 - If the field can be taller than the screen, such as one with a `<textarea>` that
   [starts tall](text-input.md#starting-height), scroll to its label afterwards, also with
   `block: "nearest"`. Otherwise the label and error can stay hidden.
+- If the page has a sticky header, [reserve space for it](field.md#on-a-page-with-a-sticky-header),
+  or it can cover the label and error.
