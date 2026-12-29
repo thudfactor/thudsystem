@@ -1,8 +1,50 @@
 import { readFileSync } from "node:fs";
+import postcss from "postcss";
+import selectorParser from "postcss-selector-parser";
 
 /** Reads a stylesheet into a map of custom property name to raw value. */
 export function parseTokens(css) {
   return new Map([...css.matchAll(/--thud-([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value]));
+}
+
+/**
+ * The class names in a stylesheet, and the data attributes used with each one, written
+ * as selectors: `.thud-button` and `.thud-button[data-size="small"]`.
+ */
+export function parseClasses(css) {
+  const names = new Set();
+
+  const visit = (container, inherited) => {
+    container.each((node) => {
+      if (node.type === "atrule" && node.nodes && !node.name.endsWith("keyframes")) visit(node, inherited);
+      if (node.type !== "rule") return;
+
+      const found = [];
+      selectorParser((root) => {
+        root.each((selector) => {
+          // An attribute belongs to the class before it. In a nested rule such as
+          // &[data-size="small"], that is a class of the rule around it.
+          let owners = inherited;
+          selector.walk((part) => {
+            if (part.type === "class") {
+              owners = [`.${part.value}`];
+              found.push(...owners);
+              names.add(owners[0]);
+            }
+            if (part.type === "attribute" && part.attribute.startsWith("data-")) {
+              const value = part.value === undefined ? "" : `${part.operator}"${part.value}"`;
+              for (const owner of owners) names.add(`${owner}[${part.attribute}${value}]`);
+            }
+          });
+        });
+      }).processSync(node.selector);
+
+      visit(node, found.length ? found : inherited);
+    });
+  };
+
+  visit(postcss.parse(css), []);
+  return names;
 }
 
 const [main, narrow = ""] = readFileSync(new URL("../dist/tokens.css", import.meta.url), "utf8").split("@media");

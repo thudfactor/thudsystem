@@ -3,8 +3,9 @@
 A design system for projects built with Astro, Svelte and React. The projects
 share design tokens, CSS and an HTML contract, not a component framework.
 
-Status: tokens and a first component, not yet released. See [the plan](docs/plan.md) and
-[the decisions behind it](docs/adr/).
+Status: early. It has tokens, a button, and the parts of a form field. The
+[changelog](CHANGELOG.md) lists what has been released. See also [the plan](docs/plan.md)
+and [the decisions behind it](docs/adr/).
 
 ## Using the tokens
 
@@ -92,8 +93,8 @@ npm test
 
 - the type and spacing scales still follow their formulas
 - the color pairs in `tokens/color-pairs.json` have enough contrast
-- no token has been removed since the last release without a version change and a
-  changelog entry
+- no token, class name or `data-` attribute has been removed since the last release
+  without a version change and a changelog entry that gives its exact name
 - the examples in each component's documentation have enough contrast, a visible
   focus ring and a large enough target, in a real browser
 
