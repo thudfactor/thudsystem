@@ -80,6 +80,20 @@ controls it uses.
 If your project uses cascade layers, import the component into one that comes after
 your element styles: `@import "thudsystem/button.css" layer(components);`
 
+## Seeing the components
+
+```sh
+npm install
+npm run storybook
+```
+
+This opens every component on its own at <http://localhost:6006>, in light or dark, next
+to its documentation. The "About" page explains how Storybook works with plain HTML.
+
+The examples come from the HTML in `docs/components/`, so edit them there. A new example
+also needs a story: one line in the component's file in `stories/`, naming the heading the
+example is under. `npm test` fails if one is missing.
+
 ## Working on the system
 
 ```sh
