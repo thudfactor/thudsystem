@@ -1,0 +1,24 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+export const decisions = Object.entries(
+  import.meta.glob("../docs/adr/*.md", { query: "?raw", import: "default", eager: true }),
+).map(([path, text]) => ({
+  title: /^# (.+)$/m.exec(text)[1],
+  status: /^- Status: (.+)$/m.exec(text)?.[1].replace(/\[([^\]]+)\]\([^)]*\)/g, "$1"),
+  href: path.replace("..", "https://github.com/thudfactor/thudsystem/blob/main"),
+}));
+
+<Meta title="Decisions" />
+
+# Decisions
+
+Each one records a choice, the reasons for it and the alternatives. They open on GitHub.
+
+<ul>
+  {decisions.map(({ title, status, href }) => (
+    <li key={href}>
+      <a href={href}>{title}</a>
+      {status === "Accepted" ? "" : ` (${status})`}
+    </li>
+  ))}
+</ul>

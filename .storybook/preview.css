@@ -1,0 +1,9 @@
+/* The setup from the README, on a story's own page and around a story in a guide. */
+body.sb-show-main,
+.docs-story {
+  color: var(--thud-foreground);
+  background: var(--thud-background);
+  font-family: var(--thud-font-text);
+  font-size: var(--thud-fontsize-md);
+  line-height: var(--thud-lineheight-md);
+}

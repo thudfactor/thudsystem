@@ -1,0 +1,38 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="About" />
+
+# Thudsystem
+
+A design system for projects built with Astro, Svelte and React. The projects share
+design tokens, CSS and an HTML contract, not a component framework.
+
+- Each component has a **Docs** page: when to use it, when not to, and its markup.
+- Below that are its **stories**. Each one shows an example on its own, with nothing
+  else on the page.
+- The mirror button in the toolbar switches between light and dark.
+- The **Accessibility** panel runs automated checks on the open story. They catch only
+  some problems.
+
+[The decisions](?path=/docs/decisions--docs) explain why the system works this way.
+
+## How this works with plain HTML
+
+A story is a function that returns markup. In React it returns a component. Here it
+returns a string of HTML, and Storybook puts that on an empty page with the system's CSS.
+
+The markup isn't written in the story. It comes from the component's documentation, so the
+example you read is the one you see, and the one the tests check:
+
+```js
+import docs from "../docs/components/button.md?raw";
+
+const example = examplesFrom(docs);
+
+export const Small = { render: () => example("Size") };
+```
+
+`example("Size")` finds the HTML example under the "Size" heading in `button.md`.
+
+A project doesn't need Storybook, or anything from it. It copies the markup into an Astro,
+Svelte or React file, and imports the CSS.
