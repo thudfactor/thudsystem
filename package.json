@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "A design system for projects built with Astro, Svelte and React.",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "exports": {
     "./tokens.css": "./dist/tokens.css",

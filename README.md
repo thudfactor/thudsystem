@@ -120,3 +120,8 @@ The browser tests need Chromium. Install it once with
 `npx playwright install chromium`.
 
 Commit `dist/` along with any change to `tokens/`.
+
+## License
+
+[All rights reserved](LICENSE). This repository is public so that people can read it. It
+isn't open source, and using any part of it needs written permission.
