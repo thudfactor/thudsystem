@@ -11,7 +11,8 @@
   border: 0;
 }
 
-/* A legend isn't laid out by the grid, so it doesn't get the gap. */
-.thud-field > :where(legend) {
+/* A legend isn't laid out by the grid, so it doesn't get the gap. The element is in the
+   selector so that this wins over the label's margin, whichever comes first. */
+.thud-field > legend {
   margin-block-end: var(--_gap);
 }

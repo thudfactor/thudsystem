@@ -1,0 +1,607 @@
+/* Generated from tokens/ and components/ by npm run build. Do not edit. */
+
+/* Generated from tokens/ by npm run build. Do not edit. */
+:root {
+  --thud-accent-1: light-dark(var(--thud-sciences-800), var(--thud-sciences-200));
+  --thud-accent-2: light-dark(var(--thud-engineering-800), var(--thud-engineering-200));
+  --thud-accent-3: light-dark(var(--thud-italian-grape-800), var(--thud-italian-grape-200));
+  --thud-accent-4: light-dark(var(--thud-command-800), var(--thud-command-200));
+  --thud-background: light-dark(var(--thud-sciences-50), var(--thud-sciences-950));
+  --thud-border-normal: 3px;
+  --thud-border-thick: 6px;
+  --thud-border-thin: 1px;
+  --thud-bordercolor-control: light-dark(var(--thud-smoky-studio-600), var(--thud-smoky-studio-400));
+  --thud-bordercolor-divider: light-dark(var(--thud-smoky-studio-300), var(--thud-smoky-studio-700));
+  --thud-cerulean-50: oklch(0.97 0.02 223.94);
+  --thud-cerulean-100: oklch(0.93 0.04 223.94);
+  --thud-cerulean-200: oklch(0.87 0.074 223.94);
+  --thud-cerulean-300: oklch(0.79 0.107 223.94);
+  --thud-cerulean-400: oklch(0.7 0.128 223.94);
+  --thud-cerulean-500: oklch(0.62 0.134 223.94);
+  --thud-cerulean-600: oklch(0.54 0.134 223.94);
+  --thud-cerulean-700: oklch(0.46 0.114 223.94);
+  --thud-cerulean-800: oklch(0.38 0.094 223.94);
+  --thud-cerulean-900: oklch(0.3 0.074 223.94);
+  --thud-cerulean-950: oklch(0.23 0.057 223.94);
+  --thud-command-bright-50: oklch(0.97 0.026 90.85);
+  --thud-command-bright-100: oklch(0.93 0.053 90.85);
+  --thud-command-bright-200: oklch(0.87 0.097 90.85);
+  --thud-command-bright-300: oklch(0.79 0.141 90.85);
+  --thud-command-bright-400: oklch(0.7 0.165 90.85);
+  --thud-command-bright-500: oklch(0.62 0.146 90.85);
+  --thud-command-bright-600: oklch(0.54 0.127 90.85);
+  --thud-command-bright-700: oklch(0.46 0.108 90.85);
+  --thud-command-bright-800: oklch(0.38 0.089 90.85);
+  --thud-command-bright-900: oklch(0.3 0.07 90.85);
+  --thud-command-bright-950: oklch(0.23 0.054 90.85);
+  --thud-command-50: oklch(0.97 0.016 66.9);
+  --thud-command-100: oklch(0.93 0.033 66.9);
+  --thud-command-200: oklch(0.87 0.061 66.9);
+  --thud-command-300: oklch(0.79 0.089 66.9);
+  --thud-command-400: oklch(0.7 0.106 66.9);
+  --thud-command-500: oklch(0.62 0.112 66.9);
+  --thud-command-600: oklch(0.54 0.112 66.9);
+  --thud-command-700: oklch(0.46 0.1 66.9);
+  --thud-command-800: oklch(0.38 0.084 66.9);
+  --thud-command-900: oklch(0.3 0.067 66.9);
+  --thud-command-950: oklch(0.23 0.05 66.9);
+  --thud-danger: light-dark(var(--thud-engineering-bright-700), var(--thud-engineering-bright-300));
+  --thud-dress-bright-50: oklch(0.97 0.028 128.15);
+  --thud-dress-bright-100: oklch(0.93 0.057 128.15);
+  --thud-dress-bright-200: oklch(0.87 0.105 128.15);
+  --thud-dress-bright-300: oklch(0.79 0.153 128.15);
+  --thud-dress-bright-400: oklch(0.7 0.181 128.15);
+  --thud-dress-bright-500: oklch(0.62 0.189 128.15);
+  --thud-dress-bright-600: oklch(0.54 0.165 128.15);
+  --thud-dress-bright-700: oklch(0.46 0.14 128.15);
+  --thud-dress-bright-800: oklch(0.38 0.116 128.15);
+  --thud-dress-bright-900: oklch(0.3 0.091 128.15);
+  --thud-dress-bright-950: oklch(0.23 0.07 128.15);
+  --thud-dress-50: oklch(0.97 0.016 145.39);
+  --thud-dress-100: oklch(0.93 0.032 145.39);
+  --thud-dress-200: oklch(0.87 0.058 145.39);
+  --thud-dress-300: oklch(0.79 0.085 145.39);
+  --thud-dress-400: oklch(0.7 0.101 145.39);
+  --thud-dress-500: oklch(0.62 0.106 145.39);
+  --thud-dress-600: oklch(0.54 0.106 145.39);
+  --thud-dress-700: oklch(0.46 0.096 145.39);
+  --thud-dress-800: oklch(0.38 0.08 145.39);
+  --thud-dress-900: oklch(0.3 0.064 145.39);
+  --thud-dress-950: oklch(0.23 0.048 145.39);
+  --thud-engineering-bright-50: oklch(0.97 0.019 29.85);
+  --thud-engineering-bright-100: oklch(0.93 0.046 29.85);
+  --thud-engineering-bright-200: oklch(0.87 0.09 29.85);
+  --thud-engineering-bright-300: oklch(0.79 0.156 29.85);
+  --thud-engineering-bright-400: oklch(0.7 0.204 29.85);
+  --thud-engineering-bright-500: oklch(0.62 0.215 29.85);
+  --thud-engineering-bright-600: oklch(0.54 0.215 29.85);
+  --thud-engineering-bright-700: oklch(0.46 0.193 29.85);
+  --thud-engineering-bright-800: oklch(0.38 0.161 29.85);
+  --thud-engineering-bright-900: oklch(0.3 0.129 29.85);
+  --thud-engineering-bright-950: oklch(0.23 0.096 29.85);
+  --thud-engineering-50: oklch(0.97 0.015 25.34);
+  --thud-engineering-100: oklch(0.93 0.03 25.34);
+  --thud-engineering-200: oklch(0.87 0.056 25.34);
+  --thud-engineering-300: oklch(0.79 0.082 25.34);
+  --thud-engineering-400: oklch(0.7 0.097 25.34);
+  --thud-engineering-500: oklch(0.62 0.102 25.34);
+  --thud-engineering-600: oklch(0.54 0.102 25.34);
+  --thud-engineering-700: oklch(0.46 0.092 25.34);
+  --thud-engineering-800: oklch(0.38 0.077 25.34);
+  --thud-engineering-900: oklch(0.3 0.061 25.34);
+  --thud-engineering-950: oklch(0.23 0.046 25.34);
+  --thud-font-display: var(--thud-font-heading);
+  --thud-font-heading: var(--thud-font-text);
+  --thud-font-text: "Seravek", "Gill Sans Nova", "Ubuntu", "Calibri", "DejaVu Sans", "source-sans-pro", sans-serif;
+  --thud-fontsize-2xl: 2.44140625rem;
+  --thud-fontsize-3xl: 3.0517578125rem;
+  --thud-fontsize-4xl: 3.814697265625rem;
+  --thud-fontsize-lg: 1.5625rem;
+  --thud-fontsize-md: 1.25rem;
+  --thud-fontsize-sm: 1rem;
+  --thud-fontsize-xl: 1.953125rem;
+  --thud-fontsize-xs: 0.8rem;
+  --thud-foreground: light-dark(var(--thud-sciences-950), var(--thud-sciences-50));
+  --thud-foreground-muted: light-dark(var(--thud-smoky-studio-700), var(--thud-smoky-studio-300));
+  --thud-ground: light-dark(var(--thud-command-50), var(--thud-command-950));
+  --thud-heading-primary: var(--thud-foreground);
+  --thud-heading-secondary: var(--thud-foreground);
+  --thud-italian-grape-50: oklch(0.97 0.004 322.12);
+  --thud-italian-grape-100: oklch(0.93 0.009 322.12);
+  --thud-italian-grape-200: oklch(0.87 0.017 322.12);
+  --thud-italian-grape-300: oklch(0.79 0.026 322.12);
+  --thud-italian-grape-400: oklch(0.7 0.031 322.12);
+  --thud-italian-grape-500: oklch(0.62 0.032 322.12);
+  --thud-italian-grape-600: oklch(0.54 0.032 322.12);
+  --thud-italian-grape-700: oklch(0.46 0.029 322.12);
+  --thud-italian-grape-800: oklch(0.38 0.024 322.12);
+  --thud-italian-grape-900: oklch(0.3 0.019 322.12);
+  --thud-italian-grape-950: oklch(0.23 0.014 322.12);
+  --thud-jade-50: oklch(0.97 0.024 155.54);
+  --thud-jade-100: oklch(0.93 0.048 155.54);
+  --thud-jade-200: oklch(0.87 0.089 155.54);
+  --thud-jade-300: oklch(0.79 0.129 155.54);
+  --thud-jade-400: oklch(0.7 0.154 155.54);
+  --thud-jade-500: oklch(0.62 0.162 155.54);
+  --thud-jade-600: oklch(0.54 0.162 155.54);
+  --thud-jade-700: oklch(0.46 0.145 155.54);
+  --thud-jade-800: oklch(0.38 0.121 155.54);
+  --thud-jade-900: oklch(0.3 0.097 155.54);
+  --thud-jade-950: oklch(0.23 0.072 155.54);
+  --thud-lineheight-2xl: 2;
+  --thud-lineheight-2xs: 1.1;
+  --thud-lineheight-lg: 1.7;
+  --thud-lineheight-md: 1.6;
+  --thud-lineheight-sm: 1.4;
+  --thud-lineheight-xl: 1.8;
+  --thud-lineheight-xs: 1.2;
+  --thud-link-decoration: var(--thud-accent-2);
+  --thud-link-hover: var(--thud-accent-3);
+  --thud-link-hover-decoration: var(--thud-link-hover);
+  --thud-link-normal: var(--thud-accent-1);
+  --thud-oceans-embrace-50: oklch(0.97 0.009 202.41);
+  --thud-oceans-embrace-100: oklch(0.93 0.019 202.41);
+  --thud-oceans-embrace-200: oklch(0.87 0.035 202.41);
+  --thud-oceans-embrace-300: oklch(0.79 0.051 202.41);
+  --thud-oceans-embrace-400: oklch(0.7 0.061 202.41);
+  --thud-oceans-embrace-500: oklch(0.62 0.064 202.41);
+  --thud-oceans-embrace-600: oklch(0.54 0.064 202.41);
+  --thud-oceans-embrace-700: oklch(0.46 0.057 202.41);
+  --thud-oceans-embrace-800: oklch(0.38 0.048 202.41);
+  --thud-oceans-embrace-900: oklch(0.3 0.038 202.41);
+  --thud-oceans-embrace-950: oklch(0.23 0.028 202.41);
+  --thud-radius-full: 999px;
+  --thud-radius-lg: 2rem;
+  --thud-radius-md: 1rem;
+  --thud-radius-sm: 0.5rem;
+  --thud-sciences-bright-50: oklch(0.97 0.015 261.92);
+  --thud-sciences-bright-100: oklch(0.93 0.036 261.92);
+  --thud-sciences-bright-200: oklch(0.87 0.069 261.92);
+  --thud-sciences-bright-300: oklch(0.79 0.106 261.92);
+  --thud-sciences-bright-400: oklch(0.7 0.126 261.92);
+  --thud-sciences-bright-500: oklch(0.62 0.133 261.92);
+  --thud-sciences-bright-600: oklch(0.54 0.133 261.92);
+  --thud-sciences-bright-700: oklch(0.46 0.119 261.92);
+  --thud-sciences-bright-800: oklch(0.38 0.099 261.92);
+  --thud-sciences-bright-900: oklch(0.3 0.079 261.92);
+  --thud-sciences-bright-950: oklch(0.23 0.059 261.92);
+  --thud-sciences-50: oklch(0.97 0.013 232.98);
+  --thud-sciences-100: oklch(0.93 0.026 232.98);
+  --thud-sciences-200: oklch(0.87 0.047 232.98);
+  --thud-sciences-300: oklch(0.79 0.069 232.98);
+  --thud-sciences-400: oklch(0.7 0.082 232.98);
+  --thud-sciences-500: oklch(0.62 0.086 232.98);
+  --thud-sciences-600: oklch(0.54 0.086 232.98);
+  --thud-sciences-700: oklch(0.46 0.078 232.98);
+  --thud-sciences-800: oklch(0.38 0.065 232.98);
+  --thud-sciences-900: oklch(0.3 0.052 232.98);
+  --thud-sciences-950: oklch(0.23 0.039 232.98);
+  --thud-smoky-studio-50: oklch(0.97 0.002 235.55);
+  --thud-smoky-studio-100: oklch(0.93 0.005 235.55);
+  --thud-smoky-studio-200: oklch(0.87 0.009 235.55);
+  --thud-smoky-studio-300: oklch(0.79 0.013 235.55);
+  --thud-smoky-studio-400: oklch(0.7 0.015 235.55);
+  --thud-smoky-studio-500: oklch(0.62 0.016 235.55);
+  --thud-smoky-studio-600: oklch(0.54 0.016 235.55);
+  --thud-smoky-studio-700: oklch(0.46 0.015 235.55);
+  --thud-smoky-studio-800: oklch(0.38 0.012 235.55);
+  --thud-smoky-studio-900: oklch(0.3 0.01 235.55);
+  --thud-smoky-studio-950: oklch(0.23 0.007 235.55);
+  --thud-space-0: 0;
+  --thud-space-2xl: 6rem;
+  --thud-space-2xs: 0.5rem;
+  --thud-space-3xl: 8rem;
+  --thud-space-3xs: 0.25rem;
+  --thud-space-lg: 3rem;
+  --thud-space-md: 2rem;
+  --thud-space-sm: 1.5rem;
+  --thud-space-xl: 4rem;
+  --thud-space-xs: 1rem;
+  --thud-surface-1: light-dark(var(--thud-sciences-100), var(--thud-sciences-900));
+  --thud-surface-1-contrast: light-dark(var(--thud-sciences-950), var(--thud-sciences-50));
+  --thud-surface-1-e2: light-dark(var(--thud-sciences-300), var(--thud-sciences-700));
+  --thud-surface-1-e2-contrast: light-dark(var(--thud-sciences-950), var(--thud-sciences-50));
+  --thud-surface-2: light-dark(var(--thud-engineering-100), var(--thud-engineering-900));
+  --thud-surface-2-contrast: light-dark(var(--thud-engineering-950), var(--thud-engineering-50));
+  --thud-surface-2-e2: light-dark(var(--thud-engineering-300), var(--thud-engineering-700));
+  --thud-surface-2-e2-contrast: light-dark(var(--thud-engineering-950), var(--thud-engineering-50));
+  --thud-surface-3: light-dark(var(--thud-italian-grape-100), var(--thud-italian-grape-900));
+  --thud-surface-3-contrast: light-dark(var(--thud-italian-grape-950), var(--thud-italian-grape-50));
+  --thud-surface-3-e2: light-dark(var(--thud-italian-grape-300), var(--thud-italian-grape-700));
+  --thud-surface-3-e2-contrast: light-dark(var(--thud-italian-grape-950), var(--thud-italian-grape-50));
+  --thud-surface-4: light-dark(var(--thud-command-100), var(--thud-command-900));
+  --thud-surface-4-contrast: light-dark(var(--thud-command-950), var(--thud-command-50));
+  --thud-surface-4-e2: light-dark(var(--thud-command-300), var(--thud-command-700));
+  --thud-surface-4-e2-contrast: light-dark(var(--thud-command-950), var(--thud-command-50));
+}
+
+@media not all and (color-gamut: p3) {
+  :root {
+    --thud-cerulean-600: #007a9a;
+    --thud-cerulean-700: #00627b;
+    --thud-cerulean-800: #004a5e;
+    --thud-engineering-bright-200: #ffc4ba;
+    --thud-engineering-bright-300: #ff9c8c;
+    --thud-engineering-bright-400: #ff6552;
+    --thud-jade-600: #00844c;
+    --thud-jade-700: #006a3b;
+    --thud-jade-800: #00502c;
+    --thud-jade-900: #00381d;
+  }
+}
+
+/*
+ * Button. Markup, variants and accessibility: docs/components/button.md
+ *
+ * Selectors stay at one class where possible, by putting attributes in :where(),
+ * so that a project can adjust a button without fighting the system.
+ * Properties that start with --_ are private.
+ */
+.thud-button {
+  --_text: var(--thud-foreground);
+  --_fill: transparent;
+  --_fill-hover: color-mix(in oklab, var(--_text) 12%, transparent);
+  --_outline: var(--thud-bordercolor-control);
+  --_underline: none;
+  --_border: var(--thud-border-thin);
+
+  /* A thicker border takes its space from the padding, so the size stays the same. */
+  --_inset: calc(var(--thud-border-thin) - var(--_border));
+
+  position: relative;
+  display: inline-flex;
+  gap: var(--thud-space-2xs);
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: calc(var(--thud-space-2xs) + var(--_inset)) calc(var(--thud-space-xs) + var(--_inset));
+  font: inherit;
+  font-size: var(--thud-fontsize-md);
+  line-height: var(--thud-lineheight-md);
+  color: var(--_text);
+  text-align: center;
+  text-decoration: var(--_underline);
+  cursor: pointer;
+  background: var(--_fill);
+  border: var(--_border) solid var(--_outline);
+  border-radius: var(--thud-radius-sm);
+}
+
+/* Tone */
+
+.thud-button:where([data-tone="danger"]) {
+  --_text: var(--thud-danger);
+  --_outline: var(--thud-danger);
+}
+
+/* Variant. Outlined is the default. */
+
+/* The outline is transparent, not absent, so that every variant is the same size
+   and still has an edge in Windows high contrast mode. */
+.thud-button:where([data-variant="primary"]) {
+  --_solid: var(--thud-accent-1);
+  --_text: var(--thud-background);
+  --_fill: var(--_solid);
+  --_fill-hover: color-mix(in oklab, var(--_solid) 70%, var(--thud-foreground));
+  --_outline: transparent;
+}
+
+.thud-button:where([data-variant="primary"][data-tone="danger"]) {
+  --_solid: var(--thud-danger);
+}
+
+.thud-button:where([data-variant="ghost"]) {
+  --_outline: transparent;
+}
+
+.thud-button:where([data-variant="link"]) {
+  --_text: var(--thud-link-normal);
+  --_fill-hover: transparent;
+  --_underline: underline;
+
+  padding: 0;
+  border: 0;
+}
+
+.thud-button:where([data-variant="link"]:hover:not(:disabled, [aria-disabled="true"])) {
+  --_text: var(--thud-link-hover);
+}
+
+.thud-button:where([data-variant="link"][data-tone="danger"]) {
+  --_text: var(--thud-danger);
+}
+
+/* Size */
+
+.thud-button:where([data-size="small"]) {
+  padding: calc(var(--thud-space-3xs) + var(--_inset)) calc(var(--thud-space-xs) + var(--_inset));
+  font-size: var(--thud-fontsize-sm);
+}
+
+.thud-button:where([data-size="small"][data-variant="link"]) {
+  padding: 0;
+}
+
+/* State */
+
+/* Projects style a:link and a:hover, which would otherwise win on an <a>. */
+.thud-button:is(:link, :visited, :hover, :active) {
+  color: var(--_text);
+  text-decoration: var(--_underline);
+}
+
+/* A disabled or busy button doesn't respond to hover. */
+.thud-button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--_fill-hover);
+}
+
+.thud-button:focus-visible {
+  outline: var(--thud-border-normal) solid var(--thud-accent-1);
+  outline-offset: 2px;
+}
+
+.thud-button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* A busy button keeps its label at full strength and adds a moving bar. */
+.thud-button[data-state="busy"] {
+  cursor: progress;
+  opacity: 1;
+}
+
+/* The bar is a border because high contrast mode removes backgrounds. */
+.thud-button[data-state="busy"]::after {
+  position: absolute;
+  inset-block-end: 2px;
+  inset-inline: var(--thud-space-2xs);
+  content: "";
+  border-block-end: var(--thud-border-normal) solid currentcolor;
+  border-radius: var(--thud-radius-full);
+}
+
+/* High contrast mode replaces every color except the system's own, such as buttontext. */
+@media (forced-colors: active) {
+  /* A thicker outline, not a solid fill: the browser puts a plate behind the label,
+     which would hide it. */
+  .thud-button:where([data-variant="primary"]) {
+    --_border: var(--thud-border-normal);
+  }
+
+  .thud-button:is(:disabled, [aria-disabled="true"]):not([data-state="busy"]) {
+    --_text: graytext;
+    --_outline: graytext;
+
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .thud-button[data-state="busy"]::after {
+    animation: thud-button-busy 1s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes thud-button-busy {
+  from {
+    clip-path: inset(0 70% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 70%);
+  }
+}
+
+/* Error message. Markup and accessibility: docs/components/error-message.md */
+.thud-error {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  font-size: var(--thud-fontsize-sm);
+  line-height: var(--thud-lineheight-sm);
+  color: var(--thud-danger);
+  overflow-wrap: anywhere;
+}
+
+/* It is always in the markup, so that aria-describedby never has to change. */
+.thud-error:empty {
+  display: none;
+}
+
+/* Field. Markup and accessibility: docs/components/field.md */
+.thud-field {
+  --_gap: var(--thud-space-3xs);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--_gap);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* A legend isn't laid out by the grid, so it doesn't get the gap. The element is in the
+   selector so that this wins over the label's margin, whichever comes first. */
+.thud-field > legend {
+  margin-block-end: var(--_gap);
+}
+
+/* Hint. Markup and accessibility: docs/components/hint.md */
+.thud-hint {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  font-size: var(--thud-fontsize-sm);
+  line-height: var(--thud-lineheight-sm);
+  color: var(--thud-foreground-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Label. Markup and accessibility: docs/components/label.md */
+.thud-label {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  font-size: var(--thud-fontsize-md);
+  font-weight: 600;
+  line-height: var(--thud-lineheight-sm);
+  color: var(--thud-foreground);
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Select. Markup, states and accessibility: docs/components/select.md
+ *
+ * Only the closed select is styled. The browser and the phone still draw the list.
+ *
+ * Properties that start with --_ are private.
+ */
+.thud-select {
+  --_border: var(--thud-border-thin);
+
+  /* The arrow is two triangles that meet, each this wide and this tall. */
+  --_arrow: 0.35em;
+
+  /* A thicker border takes its space from the padding, so the size stays the same. */
+  --_pad: calc(var(--thud-space-2xs) + var(--thud-border-thin) - var(--_border));
+  --_arrow-room: calc(var(--_pad) + 2 * var(--_arrow) + var(--thud-space-2xs));
+
+  /* Safari ignores the background color otherwise. It also removes the browser's arrow. */
+  appearance: none;
+  box-sizing: border-box;
+
+  /* As wide as its longest option, or as its field, but never wider than its container. */
+  min-inline-size: 0;
+  max-inline-size: 100%;
+
+  /* Browsers disagree about line height in a select, so the height is set. */
+  block-size: calc(1lh + 2 * (var(--thud-space-2xs) + var(--thud-border-thin)));
+  margin: 0;
+  padding: var(--_pad);
+  padding-inline-end: var(--_arrow-room);
+  font: inherit;
+  font-size: var(--thud-fontsize-md);
+  line-height: var(--thud-lineheight-md);
+  color: var(--thud-foreground);
+  text-overflow: ellipsis;
+  background-color: var(--thud-surface-1);
+  background-image:
+    linear-gradient(to top right, transparent calc(50% - 0.5px), currentcolor 50%),
+    linear-gradient(to top left, transparent calc(50% - 0.5px), currentcolor 50%);
+  background-repeat: no-repeat;
+  background-position:
+    right calc(var(--_pad) + var(--_arrow)) center,
+    right var(--_pad) center;
+  background-size: var(--_arrow) var(--_arrow);
+  border: var(--_border) solid var(--thud-bordercolor-control);
+  border-radius: var(--thud-radius-sm);
+}
+
+/* Backgrounds have no logical positions, so right-to-left text needs its own. */
+.thud-select:dir(rtl) {
+  background-position:
+    left var(--_pad) center,
+    left calc(var(--_pad) + var(--_arrow)) center;
+}
+
+.thud-select:focus-visible {
+  outline: var(--thud-border-normal) solid var(--thud-accent-1);
+  outline-offset: 2px;
+}
+
+.thud-select[aria-invalid="true"] {
+  --_border: var(--thud-border-normal);
+
+  border-color: var(--thud-danger);
+}
+
+.thud-select:disabled {
+  color: var(--thud-foreground-muted);
+  cursor: not-allowed;
+  background-color: transparent;
+  opacity: 1;
+}
+
+@media (forced-colors: active) {
+  /* High contrast mode removes the drawn arrow, so the browser's own comes back. */
+  .thud-select {
+    appearance: auto;
+    padding-inline-end: var(--_pad);
+    background-image: none;
+  }
+
+  /* It would otherwise look like any other select. */
+  .thud-select:disabled {
+    color: graytext;
+    border-color: graytext;
+  }
+}
+
+/*
+ * Text input. Markup, states and accessibility: docs/components/text-input.md
+ *
+ * Properties that start with --_ are private.
+ */
+.thud-input {
+  --_border: var(--thud-border-thin);
+
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+
+  /* A thicker border takes its space from the padding, so the size stays the same. */
+  padding: calc(var(--thud-space-2xs) + var(--thud-border-thin) - var(--_border));
+  font: inherit;
+  font-size: var(--thud-fontsize-md);
+  line-height: var(--thud-lineheight-md);
+  color: var(--thud-foreground);
+  background: var(--thud-surface-1);
+  border: var(--_border) solid var(--thud-bordercolor-control);
+  border-radius: var(--thud-radius-sm);
+}
+
+/* Date and time inputs are otherwise a little taller than the rest. */
+.thud-input:where(input) {
+  block-size: calc(1lh + 2 * (var(--thud-space-2xs) + var(--thud-border-thin)));
+}
+
+.thud-input:where(textarea) {
+  /* Browsers on phones have no resize handle, so they lose nothing. */
+  /* stylelint-disable-next-line plugin/use-baseline */
+  resize: vertical;
+}
+
+.thud-input::placeholder {
+  color: var(--thud-foreground-muted);
+  opacity: 1;
+}
+
+.thud-input:focus-visible {
+  outline: var(--thud-border-normal) solid var(--thud-accent-1);
+  outline-offset: 2px;
+}
+
+.thud-input[aria-invalid="true"] {
+  --_border: var(--thud-border-normal);
+
+  border-color: var(--thud-danger);
+}
+
+.thud-input:disabled {
+  color: var(--thud-foreground-muted);
+  cursor: not-allowed;
+  background: transparent;
+  opacity: 1;
+}
+
+/* High contrast mode would otherwise make it look like any other input. */
+@media (forced-colors: active) {
+  .thud-input:disabled {
+    color: graytext;
+    border-color: graytext;
+  }
+}

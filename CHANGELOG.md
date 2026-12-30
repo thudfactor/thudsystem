@@ -10,6 +10,10 @@ are taken from the live Thudfactor site. It also has the first components: a
 [button](docs/components/button.md), and a [field](docs/components/field.md) with its
 label, hint, error message, text input and [select](docs/components/select.md).
 
+Import `thudsystem/thudsystem.css` for everything, or `thudsystem/tokens.css` for only the
+tokens. There are no separate files for components
+([ADR 17](docs/adr/0017-one-stylesheet.md)).
+
 ### Different from the live site
 
 - There is a corner radius scale: `sm`, `md`, `lg` and `full`. The live site sets

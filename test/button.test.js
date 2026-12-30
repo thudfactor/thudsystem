@@ -18,8 +18,7 @@ before(async () => {
   page = await browser.newPage();
   // The link styles are the kind a project has, which the button has to survive.
   await page.setContent(`<!doctype html><html lang="en"><title>Buttons</title>
-    <style>${read("dist/tokens.css")}</style>
-    <style>${css}</style>
+    <style>${read("dist/thudsystem.css")}</style>
     <style>
       body { color: var(--thud-foreground); background: var(--surface); }
       a:link, a:visited { color: rgb(1 2 3); text-decoration: underline; }
