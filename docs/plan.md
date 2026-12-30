@@ -1,6 +1,6 @@
 # Plan
 
-Updated: 2026-12-29
+Updated: 2026-12-30
 
 ## Goals
 
@@ -33,10 +33,11 @@ The rules themselves are in [the ADRs](adr/).
 3. **Done.** Take the first components through the rules: a button, and a field with its
    label, hint, error message, text input and select. The rules that didn't hold up were
    revised, and [ADR 16](adr/0016-what-joins-the-system.md) replaced two of them.
-4. **Done.** Show the components in Storybook. Where to host it is still open
-   ([issue 13](https://github.com/thudfactor/thudsystem/issues/13)).
-5. Release 0.1.0 ([issue 12](https://github.com/thudfactor/thudsystem/issues/12)), and
-   point the projects at it instead of at a commit.
+4. **Done.** Show the components in
+   [Storybook](https://thudfactor.github.io/thudsystem/).
+5. **Done.** Release 0.1.0. [What is in it](../CHANGELOG.md).
+6. Point the projects at the release instead of at a commit
+   ([issue 12](https://github.com/thudfactor/thudsystem/issues/12)).
 
 Then the work pauses. What comes later, such as a dialog, a notice and a theme switcher,
 is in [the issues](https://github.com/thudfactor/thudsystem/issues).
