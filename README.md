@@ -82,6 +82,9 @@ your element styles: `@import "thudsystem/button.css" layer(components);`
 
 ## Seeing the components
 
+They are at <https://thudfactor.github.io/thudsystem/>, as they are on `main`. To see your
+own changes:
+
 ```sh
 npm install
 npm run storybook
