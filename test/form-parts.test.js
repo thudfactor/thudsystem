@@ -6,7 +6,6 @@ import { contrast, paint, readExamples } from "./helpers.js";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const parts = ["label", "hint", "error-message", "text-input", "select", "field"];
-const css = parts.map((name) => read(`components/${name}.css`)).join("\n");
 const examples = readExamples(...parts);
 const surfaces = ["background", "ground", "surface-1", "surface-2", "surface-3", "surface-4"];
 
@@ -19,9 +18,7 @@ before(async () => {
   page = await browser.newPage();
   // The element styles are the kind a project has, which the parts have to survive.
   await page.setContent(`<!doctype html><html lang="en"><title>Fields</title>
-    <style>${read("dist/tokens.css")}</style>
-    <style>${read("components/button.css")}</style>
-    <style>${css}</style>
+    <style>${read("dist/thudsystem.css")}</style>
     <style>
       body { margin: 0; color: var(--thud-foreground); background: var(--surface); }
       label, legend, p, input, select, textarea { margin: 40px; padding: 40px; font: italic 10px serif; color: rgb(1 2 3); }

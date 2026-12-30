@@ -17,6 +17,8 @@ The system uses semantic versioning. Its public API is:
 - component class names and `data-` attributes
 - the documented HTML contract
 - custom element names, attributes and events
+- import paths, such as `thudsystem/thudsystem.css` (added by
+  [ADR 17](0017-one-stylesheet.md))
 
 | Change                                             | Version                    |
 | -------------------------------------------------- | -------------------------- |

@@ -17,10 +17,11 @@ function lastRelease() {
   }
 }
 
-/** Every public name: tokens, class names, and the data attributes used with each class. */
-export const publicNames = ({ tokens, components }) => [
-  ...[...parseTokens(tokens).keys()].map((name) => `--thud-${name}`),
-  ...components.flatMap((css) => [...parseClasses(css)]),
+/** Every public name: import paths, tokens, class names, and the data attributes used with each class. */
+export const publicNames = ({ manifest, css }) => [
+  ...Object.keys(JSON.parse(manifest).exports).map((path) => path.replace(".", "thudsystem")),
+  ...[...parseTokens(css).keys()].map((name) => `--thud-${name}`),
+  ...parseClasses(css),
 ];
 
 /** The part of the changelog written since a release. */
@@ -101,21 +102,29 @@ test("class names and data attributes are found wherever a stylesheet uses them"
   ]);
 });
 
+test("import paths, tokens and class names are all public", () => {
+  const manifest = JSON.stringify({ exports: { "./a.css": "./dist/a.css" } });
+  const css = ":root { --thud-b: 1px; } .thud-c { margin: var(--thud-b); }";
+  assert.deepEqual(publicNames({ manifest, css }), ["thudsystem/a.css", "--thud-b", ".thud-c"]);
+});
+
+test("the stylesheet has the tokens first, then every component", () => {
+  const css = read("dist/thudsystem.css");
+  const files = readdirSync(new URL("components/", root)).map((file) => `components/${file}`);
+  const positions = ["dist/tokens.css", ...files].map((path) => css.indexOf(read(path).trim()));
+  assert.ok(!positions.includes(-1), "a file is missing from dist/thudsystem.css");
+  assert.equal(Math.min(...positions), positions[0]);
+});
+
 const tag = lastRelease();
 
 test("nothing public has disappeared since the last release", { skip: tag ? false : "no release yet" }, () => {
-  const released = git("ls-tree", "--name-only", tag, "components/").split("\n").filter((path) => path.endsWith(".css"));
-  const current = readdirSync(new URL("components/", root)).filter((file) => file.endsWith(".css"));
-
   const removals = undeclaredRemovals({
     before: publicNames({
-      tokens: git("show", `${tag}:dist/tokens.css`),
-      components: released.map((path) => git("show", `${tag}:${path}`)),
+      manifest: git("show", `${tag}:package.json`),
+      css: git("show", `${tag}:dist/thudsystem.css`),
     }),
-    after: publicNames({
-      tokens: read("dist/tokens.css"),
-      components: current.map((file) => read(`components/${file}`)),
-    }),
+    after: publicNames({ manifest: read("package.json"), css: read("dist/thudsystem.css") }),
     from: tag.slice(1),
     to: JSON.parse(read("package.json")).version,
     changelog: read("CHANGELOG.md"),

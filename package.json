@@ -6,21 +6,14 @@
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "exports": {
-    "./tokens.css": "./dist/tokens.css",
-    "./button.css": "./components/button.css",
-    "./label.css": "./components/label.css",
-    "./hint.css": "./components/hint.css",
-    "./error-message.css": "./components/error-message.css",
-    "./text-input.css": "./components/text-input.css",
-    "./select.css": "./components/select.css",
-    "./field.css": "./components/field.css"
+    "./thudsystem.css": "./dist/thudsystem.css",
+    "./tokens.css": "./dist/tokens.css"
   },
   "files": [
-    "components",
     "dist"
   ],
   "scripts": {
-    "build": "tz build",
+    "build": "tz build && node build/bundle.js",
     "lint": "stylelint \"components/**/*.css\"",
     "test": "npm run build && npm run lint && npm run build-storybook && node --test",
     "storybook": "storybook dev -p 6006",

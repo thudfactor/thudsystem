@@ -7,13 +7,13 @@ Status: early. It has tokens, a button, and the parts of a form field. The
 [changelog](CHANGELOG.md) lists what has been released. See also [the plan](docs/plan.md)
 and [the decisions behind it](docs/adr/).
 
-## Using the tokens
+## Using it in a project
 
-Import `dist/tokens.css`, and set `color-scheme` so that colors follow the
-reader's light or dark preference:
+Import the stylesheet, which has the tokens and every component. Set `color-scheme` so
+that colors follow the reader's light or dark preference:
 
 ```css
-@import "thudsystem/tokens.css";
+@import "thudsystem/thudsystem.css";
 
 :root {
   color-scheme: light dark;
@@ -29,6 +29,11 @@ body {
 ```
 
 Without `color-scheme`, every color stays in its light version.
+
+If your project uses cascade layers, import it into one that comes after your element
+styles: `@import "thudsystem/thudsystem.css" layer(components);`
+
+If you want only the tokens, import `thudsystem/tokens.css` instead.
 
 ### A dark region on a light page
 
@@ -59,12 +64,7 @@ Leave off the `--thud-` prefix, which is only for the system's own tokens:
 
 ## Using a component
 
-Import its CSS after the tokens, and write the markup from its documentation:
-
-```css
-@import "thudsystem/tokens.css";
-@import "thudsystem/button.css";
-```
+Write the markup from its documentation:
 
 - [Button](docs/components/button.md)
 - [Field](docs/components/field.md), which arranges a control with these parts:
@@ -73,13 +73,6 @@ Import its CSS after the tokens, and write the markup from its documentation:
   - [Error message](docs/components/error-message.md)
   - [Text input](docs/components/text-input.md)
   - [Select](docs/components/select.md)
-
-Each one has its own stylesheet. A form needs `label.css`, `hint.css`,
-`error-message.css` and `field.css`, plus `text-input.css` and `select.css` for the
-controls it uses.
-
-If your project uses cascade layers, import the component into one that comes after
-your element styles: `@import "thudsystem/button.css" layer(components);`
 
 ## Seeing the components
 
@@ -105,12 +98,14 @@ npm install
 npm test
 ```
 
-`npm test` builds `dist/tokens.css` from the files in `tokens/`, checks that the CSS follows
+`npm run build` writes `dist/tokens.css` from the files in `tokens/`, then joins it with
+every file in `components/` to make `dist/thudsystem.css`. `npm test` runs the build,
+checks that the CSS follows
 [the browser-support policy](docs/adr/0004-baseline-widely-available.md), then tests that:
 
 - the type and spacing scales still follow their formulas
 - the color pairs in `tokens/color-pairs.json` have enough contrast
-- no token, class name or `data-` attribute has been removed since the last release
+- no import path, token, class name or `data-` attribute has been removed since the last release
   without a version change and a changelog entry that gives its exact name
 - the examples in each component's documentation have enough contrast, a visible
   focus ring and a large enough target, in a real browser
@@ -119,7 +114,7 @@ npm test
 The browser tests need Chromium. Install it once with
 `npx playwright install chromium`.
 
-Commit `dist/` along with any change to `tokens/`.
+Commit `dist/` along with any change to `tokens/` or `components/`.
 
 ## License
 
