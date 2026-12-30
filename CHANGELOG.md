@@ -3,7 +3,7 @@
 This project follows the versioning rules in
 [ADR 6](docs/adr/0006-versioning-and-deprecation.md).
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-30)
 
 The first release: color, type, spacing, border and corner radius tokens. Most
 are taken from the live Thudfactor site. It also has the first components: a
@@ -13,6 +13,12 @@ label, hint, error message, text input and [select](docs/components/select.md).
 Import `thudsystem/thudsystem.css` for everything, or `thudsystem/tokens.css` for only the
 tokens. There are no separate files for components
 ([ADR 17](docs/adr/0017-one-stylesheet.md)).
+
+### Known gaps
+
+- No component has been tested by hand with a screen reader or voice control. The automated
+  tests run only in Chromium.
+  [Issue 28](https://github.com/thudfactor/thudsystem/issues/28) lists what to try.
 
 ### Different from the live site
 

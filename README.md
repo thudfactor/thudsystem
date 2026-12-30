@@ -9,6 +9,12 @@ and [the decisions behind it](docs/adr/).
 
 ## Using it in a project
 
+Install it from GitHub, at the release you want:
+
+```sh
+npm install github:thudfactor/thudsystem#v0.1.0
+```
+
 Import the stylesheet, which has the tokens and every component. Set `color-scheme` so
 that colors follow the reader's light or dark preference:
 
