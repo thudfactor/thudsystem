@@ -1,0 +1,8 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import docs from "../docs/components/button.md?raw";
+import { Guide } from "./guide.jsx";
+import * as stories from "./button.stories.js";
+
+<Meta of={stories} name="Docs" />
+
+<Guide docs={docs} stories={stories} />
